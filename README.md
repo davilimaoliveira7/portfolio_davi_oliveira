@@ -4,7 +4,7 @@
 
 ![Banner do Portfólio](static/images/banner_site.png)
 
-Portfólio profissional desenvolvido com Django, apresentando projetos, competências, experiências e formação de um Desenvolvedor Backend Python.
+Portfólio profissional de Davi Oliveira, que atua com Engenharia de Dados e IA Aplicada, para negócios. Desenvolvido com Django, apresenta projetos, competências, experiências e formação.
 
 Acesse: [davioliveira.tech](https://davioliveira.tech)
 

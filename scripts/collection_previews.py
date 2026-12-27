@@ -27,7 +27,7 @@ COLLECTIONS = {
     ),
     "data_science_projects": (
         "data-science-projects.webp",
-        "Análises, estatística e machine learning",
+        "Pipelines, SQL e machine learning",
         "chart",
     ),
 }
