@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-GITHUB_USER = "davioliveiraes"
+GITHUB_USER = "davilimaoliveira7"
 OUT_DIR = Path(__file__).resolve().parent.parent / "static" / "images" / "projects"
 
 # repo -> (arquivo de saída, subtítulo, motivo desenhado no canto)

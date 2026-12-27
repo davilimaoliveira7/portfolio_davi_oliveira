@@ -1,6 +1,6 @@
 # Portfólio - Davi Oliveira
 
-[![CI](https://github.com/davioliveiraes/portfolio_davi_oliveira/actions/workflows/ci.yml/badge.svg)](https://github.com/davioliveiraes/portfolio_davi_oliveira/actions/workflows/ci.yml)
+[![CI](https://github.com/davilimaoliveira7/portfolio_davi_oliveira/actions/workflows/ci.yml/badge.svg)](https://github.com/davilimaoliveira7/portfolio_davi_oliveira/actions/workflows/ci.yml)
 
 ![Banner do Portfólio](static/images/banner_site.png)
 

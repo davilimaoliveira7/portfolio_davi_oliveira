@@ -12,6 +12,9 @@ import pytest
 from apps.core.models import Certification, Experience, Project, SkillCategory
 
 positioning = import_module("apps.core.migrations.0050_data_engineering_and_applied_ai")
+# As migrações até a 0049 localizam os projetos pelo usuário antigo do GitHub:
+# para testá-las, a 0051 é desfeita antes, como na reversão de verdade
+github_username = import_module("apps.core.migrations.0051_github_username")
 
 
 def _undo_hiper_split(editor):
@@ -402,6 +405,7 @@ class TestExperienceHelpers:
     def test_resume_update_is_reversible(self):
         migration = import_module("apps.core.migrations.0029_match_new_resume")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
         _undo_hiper_split(editor)
 
         migration.restore_content(apps, editor)
@@ -427,6 +431,7 @@ class TestExperienceHelpers:
     def test_project_curation_is_reversible(self):
         migration = import_module("apps.core.migrations.0030_curate_projects")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
         removed = [p["github_url"] for p in migration.REMOVED_PROJECTS]
 
         migration.restore_content(apps, editor)
@@ -496,6 +501,7 @@ class TestExperienceHelpers:
     def test_project_readmes_are_reversible(self):
         migration = import_module("apps.core.migrations.0035_seed_project_readmes")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
 
         migration.clear_readmes(apps, editor)
         assert not any(p.context for p in Project.objects.all())
@@ -506,6 +512,7 @@ class TestExperienceHelpers:
     def test_solutions_and_studies_are_reversible(self):
         migration = import_module("apps.core.migrations.0043_solutions_and_studies")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
 
         migration.restore_content(apps, editor)
         categories = dict(Project.objects.values_list("slug", "category"))
@@ -531,6 +538,7 @@ class TestExperienceHelpers:
     def test_studies_carousel_is_reversible(self):
         migration = import_module("apps.core.migrations.0048_studies_carousel")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
         projects = Project.objects.filter(category="estudo")
         applied = {p.slug: (p.studies, p.studies_en) for p in projects.all()}
         python = projects.get(slug="projetos-python")
@@ -554,6 +562,7 @@ class TestExperienceHelpers:
     def test_atalho_card_cites_current_test_count(self):
         migration = import_module("apps.core.migrations.0036_atalho_test_count")
         editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
         project = Project.objects.get(github_url__endswith="atalho-prancheta")
         assert project.description.endswith("e 280 testes.")
         assert project.description_en.endswith("and 280 tests.")
@@ -830,3 +839,24 @@ class TestDataAndAiPositioning:
 
         positioning.apply_content(apps, editor)
         assert self._snapshot() == applied
+
+    def test_github_username_change_is_reversible(self):
+        editor = SimpleNamespace(connection=connection)
+        fields = ("github_url", "studies", "studies_en")
+
+        def values():
+            return list(Project.objects.values_list(*fields))
+
+        applied = values()
+        text = str(applied)
+        # 4 repositórios e os 2 estudos com repositório próprio, em PT e EN
+        assert text.count("github.com/davilimaoliveira7/") == 8
+        assert "github.com/davioliveiraes" not in text
+
+        github_username.restore_old_username(apps, editor)
+        text = str(values())
+        assert text.count("github.com/davioliveiraes/") == 8
+        assert "davilimaoliveira7" not in text
+
+        github_username.use_new_username(apps, editor)
+        assert values() == applied

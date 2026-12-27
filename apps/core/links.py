@@ -87,7 +87,7 @@ def get_social_links() -> list[HubLink]:
             ),
             HubLink(
                 title="GitHub",
-                url="https://github.com/davioliveiraes",
+                url="https://github.com/davilimaoliveira7",
                 icon="github",
                 external=True,
             ),

@@ -12,6 +12,7 @@ from apps.core.models import Project
 migration = import_module("apps.core.migrations.0049_fix_collection_tags")
 
 positioning = import_module("apps.core.migrations.0050_data_engineering_and_applied_ai")
+github_username = import_module("apps.core.migrations.0051_github_username")
 
 PYTHON_TAGS = ["Python", "FastAPI", "Flask", "MongoDB", "Docker"]
 # Tags publicadas hoje e as que a 0049 deixou (a 0050 trocou as de dados)
@@ -38,6 +39,7 @@ class TestCollectionTags:
     def test_fix_is_reversible(self):
         editor = SimpleNamespace(connection=connection)
         projects = Project.objects.filter(slug__in=NEW_TAGS)
+        github_username.restore_old_username(apps, editor)
         positioning.restore_content(apps, editor)
 
         migration.restore_tags(apps, editor)
@@ -50,5 +52,7 @@ class TestCollectionTags:
     def test_tags_edited_in_the_admin_are_kept(self, run):
         projects = Project.objects.filter(slug__in=NEW_TAGS)
         projects.update(tags="Python, Outra")
-        run(apps, SimpleNamespace(connection=connection))
+        editor = SimpleNamespace(connection=connection)
+        github_username.restore_old_username(apps, editor)
+        run(apps, editor)
         assert {p.tags for p in projects.all()} == {"Python, Outra"}

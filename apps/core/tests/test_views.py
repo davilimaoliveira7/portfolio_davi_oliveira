@@ -70,6 +70,14 @@ class TestHomePage:
         html = client.get(reverse(url_name)).content.decode()
         assert "youtube" not in html.lower()
 
+    @pytest.mark.parametrize("url_name", ["core:home", "core:curriculo"])
+    def test_only_github_changed_username(self, client, url_name):
+        html = client.get(reverse(url_name)).content.decode()
+        assert 'href="https://github.com/davilimaoliveira7"' in html
+        assert "github.com/davioliveiraes" not in html
+        assert "linkedin.com/in/davioliveiraes" in html
+        assert "instagram.com/davioliveiraes" in html
+
     def test_home_does_not_mention_current_job(self, client: Client):
         html = client.get(reverse("core:home")).content.decode()
         main = html.split('id="main-content"', 1)[1].split("</main>", 1)[0]
@@ -191,7 +199,7 @@ class TestCurriculoPage:
         project = Project.objects.get(slug="apex-reports")
         html = client.get(reverse("core:curriculo")).content.decode()
         card = project_card(html, project)
-        assert "github.com/davioliveiraes/apex-reports" not in html
+        assert "github.com/davilimaoliveira7/apex-reports" not in html
         # Sem repositório, o único botão é o da demonstração pública
         links = card.split('class="project-links"', 1)[1]
         assert links.count("<a href=") == 1
@@ -291,7 +299,9 @@ class TestCurriculoPage:
         assert "Pipeline ETL com Airflow" in first
         assert "<li>Airflow</li>" in first
         assert "<img" not in first
-        assert 'href="https://github.com/davioliveiraes/banking_system_api"' in second
+        assert (
+            'href="https://github.com/davilimaoliveira7/banking_system_api"' in second
+        )
         assert "<li>SQLite</li>" in second
         # Abaixo do trilho, os links das duas coleções
         links = html.split('class="study-collections"', 1)[1].split("</ul>", 1)[0]
@@ -493,7 +503,7 @@ class TestProjectPage:
         assert 'href="https://apexreports.davioliveira.tech/demo/"' in hero
         assert "Código privado" in hero and "fictícios" in hero
         assert "Ver código no GitHub" not in html
-        assert "github.com/davioliveiraes/apex-reports" not in html
+        assert "github.com/davilimaoliveira7/apex-reports" not in html
 
     def test_apex_shows_flow_and_technical_decisions(self, client: Client):
         html = project_page(client, "apex-reports")
@@ -546,7 +556,7 @@ class TestProjectPage:
 
     def test_studies_list_links_to_the_repository_folders(self, client: Client):
         html = project_page(client, "ciencia-de-dados")
-        repo = "https://github.com/davioliveiraes/data_science_projects"
+        repo = "https://github.com/davilimaoliveira7/data_science_projects"
         assert f'href="{repo}/tree/HEAD/rfm_customer_segmentation"' in html
         studies = html.split('<ul class="study-list">', 1)[1].split("</ul>", 1)[0]
         assert studies.count("<li>") == 7
