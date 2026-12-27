@@ -11,8 +11,16 @@ from apps.core.models import Project
 
 migration = import_module("apps.core.migrations.0049_fix_collection_tags")
 
+positioning = import_module("apps.core.migrations.0050_data_engineering_and_applied_ai")
+
+PYTHON_TAGS = ["Python", "FastAPI", "Flask", "MongoDB", "Docker"]
+# Tags publicadas hoje e as que a 0049 deixou (a 0050 trocou as de dados)
+CURRENT_TAGS = {
+    "projetos-python": PYTHON_TAGS,
+    "ciencia-de-dados": ["Python", "SQL", "Airflow", "PostgreSQL", "DuckDB"],
+}
 NEW_TAGS = {
-    "projetos-python": ["Python", "FastAPI", "Flask", "MongoDB", "Docker"],
+    "projetos-python": PYTHON_TAGS,
     "ciencia-de-dados": ["Python", "Pandas", "Scikit-learn", "Airflow", "Jupyter"],
 }
 
@@ -22,14 +30,15 @@ class TestCollectionTags:
     """As tags das coleções só citam tecnologias com código no repositório."""
 
     @pytest.mark.parametrize("language", ["pt-br", "en"])
-    @pytest.mark.parametrize("slug", NEW_TAGS)
+    @pytest.mark.parametrize("slug", CURRENT_TAGS)
     def test_tags_have_code_in_the_repository(self, slug, language):
         with translation.override(language):
-            assert Project.objects.get(slug=slug).tag_list == NEW_TAGS[slug]
+            assert Project.objects.get(slug=slug).tag_list == CURRENT_TAGS[slug]
 
     def test_fix_is_reversible(self):
         editor = SimpleNamespace(connection=connection)
         projects = Project.objects.filter(slug__in=NEW_TAGS)
+        positioning.restore_content(apps, editor)
 
         migration.restore_tags(apps, editor)
         assert {p.tags for p in projects.all()} == {old for _, old, _ in migration.TAGS}

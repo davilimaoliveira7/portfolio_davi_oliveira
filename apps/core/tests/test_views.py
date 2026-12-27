@@ -276,20 +276,23 @@ class TestCurriculoPage:
         response = client.get(reverse("core:curriculo"))
         html = response.content.decode()
         cards = response.context["study_cards"]
-        python, data = response.context["collections"]
+        data, python = response.context["collections"]
+        assert data.slug == "ciencia-de-dados"
         assert len(cards) == html.count('<article class="study">')
         assert len(cards) == 2 * STUDIES_PER_COLLECTION == 8
         assert [card["collection"] for card in cards] == [
-            python.title,
             data.title,
+            python.title,
         ] * STUDIES_PER_COLLECTION
         assert [card["path"] for card in cards[::2]] == [
-            study["path"] for study in python.study_list[:STUDIES_PER_COLLECTION]
+            study["path"] for study in data.study_list[:STUDIES_PER_COLLECTION]
         ]
-        first = html.split('<article class="study">', 2)[1]
-        assert 'href="https://github.com/davioliveiraes/banking_system_api"' in first
-        assert "<li>SQLite</li>" in first
+        first, second = html.split('<article class="study">', 3)[1:3]
+        assert "Pipeline ETL com Airflow" in first
+        assert "<li>Airflow</li>" in first
         assert "<img" not in first
+        assert 'href="https://github.com/davioliveiraes/banking_system_api"' in second
+        assert "<li>SQLite</li>" in second
         # Abaixo do trilho, os links das duas coleções
         links = html.split('class="study-collections"', 1)[1].split("</ul>", 1)[0]
         for project in (python, data):
@@ -300,7 +303,7 @@ class TestCurriculoPage:
         Project.objects.filter(slug="projetos-python").update(studies="a | Só um")
         cards = client.get(reverse("core:curriculo")).context["study_cards"]
         assert len(cards) == 1 + STUDIES_PER_COLLECTION
-        assert cards[0]["title"] == "Só um"
+        assert cards[1]["title"] == "Só um"
 
     def test_collections_without_studies_keep_their_links(self, client: Client):
         Project.objects.filter(category="estudo").update(studies="", studies_en="")
@@ -437,7 +440,7 @@ class TestCurriculoPage:
             html = client.get(reverse("core:curriculo")).content.decode()
         assert "Solutions" in html and "Practice repositories" in html
         assert "Courses & certifications" in html
-        assert "Data Science Projects" in html
+        assert "Data Engineering and Science" in html
         assert "Baixar currículo" not in html
 
 

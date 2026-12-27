@@ -11,6 +11,8 @@ import pytest
 
 from apps.core.models import Certification, Experience, Project, SkillCategory
 
+positioning = import_module("apps.core.migrations.0050_data_engineering_and_applied_ai")
+
 
 def _undo_hiper_split(editor):
     # Migrações anteriores à 0032 localizam a Hiper só pela empresa e esperam
@@ -36,8 +38,8 @@ class TestSeededContent:
             "Atalho Prancheta",
             "E-commerce iBeize",
             "Portfólio Pessoal",
+            "Engenharia e Ciência de Dados",
             "Projetos Python",
-            "Projetos de Ciência de Dados",
         ]
 
     def test_projects_by_category(self):
@@ -51,7 +53,7 @@ class TestSeededContent:
                 "E-commerce iBeize",
                 "Portfólio Pessoal",
             ],
-            "estudo": ["Projetos Python", "Projetos de Ciência de Dados"],
+            "estudo": ["Engenharia e Ciência de Dados", "Projetos Python"],
         }
 
     def test_certifications_list_newest_first(self):
@@ -324,10 +326,10 @@ class TestExperienceHelpers:
             "Abr 2022 a Abr 2025 · Morada Nova, CE",
         )
         assert assistant.details_list == [
-            "Gerenciei o ciclo de NF-e via SysPDV, com conferência tributária e "
-            "conformidade fiscal diária",
             "Desenvolvi dashboards e relatórios automatizados em Excel, "
             "transformando dados brutos em insights de negócio",
+            "Gerenciei o ciclo de NF-e via SysPDV, com conferência tributária e "
+            "conformidade fiscal diária",
         ]
         assert (apprentice.role, apprentice.period) == (
             "Jovem Aprendiz",
@@ -584,6 +586,8 @@ class TestExperienceHelpers:
     def test_apex_roles_and_ai_copy_is_reversible(self):
         migration = import_module("apps.core.migrations.0045_apex_reports_roles_and_ai")
         editor = SimpleNamespace(connection=connection)
+        # A 0050 trocou o texto do card: volta ao que a 0045 deixou
+        positioning.restore_content(apps, editor)
         project = Project.objects.get(title=migration.TITLE)
         assert project.description == migration.NEW["description"]
 
@@ -670,3 +674,159 @@ class TestExperienceHelpers:
         with translation.override("en"):
             experience = Experience.objects.get(company="iBeize")
             assert experience.details_list[0].startswith("Results analysis")
+
+
+@pytest.mark.django_db
+class TestDataAndAiPositioning:
+    """Conteúdo do posicionamento Engenharia de Dados e IA Aplicada (0050)."""
+
+    @staticmethod
+    def _snapshot():
+        return {
+            "skills": [
+                (
+                    c.name,
+                    c.name_en,
+                    c.icon,
+                    [(s.name, s.name_en) for s in c.skills.all()],
+                )
+                for c in SkillCategory.objects.all()
+            ],
+            "experiences": list(
+                Experience.objects.values_list(
+                    "company", "role", "details", "details_en", "skills", "skills_en"
+                )
+            ),
+            "projects": list(
+                Project.objects.values_list(
+                    "slug",
+                    "title",
+                    "title_en",
+                    "description",
+                    "description_en",
+                    "tags",
+                    "context",
+                    "context_en",
+                )
+            ),
+        }
+
+    @pytest.mark.parametrize(
+        "language,names",
+        [
+            (
+                "pt-br",
+                [
+                    "Engenharia de Dados",
+                    "SQL e Plataformas",
+                    "IA Aplicada",
+                    "Engenharia de Software",
+                    "Infraestrutura",
+                    "BI e Negócio",
+                ],
+            ),
+            (
+                "en",
+                [
+                    "Data Engineering",
+                    "SQL and Platforms",
+                    "Applied AI",
+                    "Software Engineering",
+                    "Infrastructure",
+                    "BI and Business",
+                ],
+            ),
+        ],
+    )
+    def test_skill_tracks_put_data_first(self, language, names):
+        with translation.override(language):
+            assert [c.name_i18n for c in SkillCategory.objects.all()] == names
+
+    def test_python_and_go_are_listed(self):
+        def skills(category):
+            category = SkillCategory.objects.get(name=category)
+            return [skill.name for skill in category.skills.all()]
+
+        assert skills("Engenharia de Dados")[0] == "Python: pandas e NumPy"
+        assert skills("Engenharia de Software")[:2] == [
+            "Python: FastAPI, Django, DRF e Django Ninja",
+            "Go: Gin e Fiber",
+        ]
+
+    @pytest.mark.parametrize(
+        "term", ["React", "TypeScript", "JavaScript", "HTML", "CSS", "dbt", "PySpark"]
+    )
+    def test_skills_leave_out_frontend_and_unpublished_tools(self, term):
+        for category in SkillCategory.objects.all():
+            for skill in category.skills.all():
+                assert term.lower() not in skill.name.lower()
+
+    def test_data_work_comes_first_in_the_experience(self):
+        apex = Experience.objects.get(company="Apex Acelera")
+        starts = [
+            "Pipelines de dados",
+            "Consolidação de dados",
+            "Estruturação e gestão",
+        ]
+        for detail, start in zip(apex.details_list, starts, strict=True):
+            assert detail.startswith(start)
+        assert apex.skills.startswith("Python, ETL, APIs, Dados, ")
+        with translation.override("en"):
+            assert apex.details_list[0].startswith("Python data pipelines")
+            assert apex.skills_i18n.startswith("Python, ETL, APIs, Data, ")
+
+    def test_dashboards_come_first_in_the_assistant_tags(self):
+        hiper = Experience.objects.get(role="Assistente Administrativo")
+        assert hiper.skills == (
+            "Excel, Dashboards, Relatórios Gerenciais, NF-e, SysPDV"
+        )
+        assert hiper.skills_en == (
+            "Excel, Dashboards, Management Reports, NF-e, SysPDV"
+        )
+
+    def test_data_collection_keeps_its_address(self):
+        data, python = Project.objects.filter(category="estudo")
+        assert (data.slug, data.title) == (
+            "ciencia-de-dados",
+            "Engenharia e Ciência de Dados",
+        )
+        assert python.slug == "projetos-python"
+        assert "engenharia e ciência de dados" in data.context
+        assert "data engineering and data science" in data.context_en
+
+    def test_positioning_is_reversible(self):
+        editor = SimpleNamespace(connection=connection)
+        applied = self._snapshot()
+
+        positioning.restore_content(apps, editor)
+        restored = self._snapshot()
+        assert [name for name, *_ in restored["skills"]] == [
+            "Python Backend",
+            "Python para Dados",
+            "Plataformas e SQL",
+            "BI e Análise",
+            "IA Aplicada",
+            "Infraestrutura",
+        ]
+        # O nome é o da 0041, não o que a 0029 criou
+        assert ("Ingestão de dados via APIs", "Data ingestion via APIs") in restored[
+            "skills"
+        ][1][3]
+        apex = Experience.objects.get(company="Apex Acelera")
+        assert apex.details_list[0].startswith("Estruturação e gestão de campanhas")
+        assert apex.skills.startswith("Meta Ads, ")
+        assert [slug for slug, *_ in restored["projects"]][-2:] == [
+            "projetos-python",
+            "ciencia-de-dados",
+        ]
+        assert restored["projects"][-1][1] == "Projetos de Ciência de Dados"
+        assert "problemas reais de negócio" in restored["projects"][-1][6]
+        hiper = Experience.objects.get(role="Assistente Administrativo")
+        assert hiper.skills.startswith("NF-e, SysPDV, ")
+        # Reordenar não muda nenhum texto da experiência
+        for before, after in zip(restored["experiences"], applied["experiences"]):
+            assert sorted(before[2].splitlines()) == sorted(after[2].splitlines())
+            assert sorted(before[4].split(", ")) == sorted(after[4].split(", "))
+
+        positioning.apply_content(apps, editor)
+        assert self._snapshot() == applied
