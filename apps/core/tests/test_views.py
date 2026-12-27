@@ -13,6 +13,13 @@ import pytest
 from apps.core.models import Contact, Project
 from apps.core.views import STUDIES_PER_COLLECTION
 
+EMAIL = "davi.lima.oliveiraa7@gmail.com"
+PROFILES = (
+    "https://github.com/davilimaoliveira7",
+    "https://www.linkedin.com/in/davilimaoliveira7/",
+    "https://instagram.com/davi.lima.oliveira7",
+)
+
 
 @pytest.mark.django_db
 class TestHomePage:
@@ -70,13 +77,33 @@ class TestHomePage:
         html = client.get(reverse(url_name)).content.decode()
         assert "youtube" not in html.lower()
 
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
     @pytest.mark.parametrize("url_name", ["core:home", "core:curriculo"])
-    def test_only_github_changed_username(self, client, url_name):
-        html = client.get(reverse(url_name)).content.decode()
-        assert 'href="https://github.com/davilimaoliveira7"' in html
-        assert "github.com/davioliveiraes" not in html
-        assert "linkedin.com/in/davioliveiraes" in html
-        assert "instagram.com/davioliveiraes" in html
+    def test_contacts_use_the_new_addresses(self, client, url_name, language):
+        with override(language):
+            html = client.get(reverse(url_name)).content.decode()
+        same_as = re.search(r'"sameAs": (\[.*?\])', html, re.S)[1]
+        assert json.loads(same_as) == list(PROFILES)
+        footer = html.split('<footer class="footer">', 1)[1].split("</footer>", 1)[0]
+        for url in PROFILES:
+            assert f'href="{url}"' in footer
+        assert "davioliveiraes" not in html
+
+    def test_contact_section_uses_the_new_addresses(self, client: Client):
+        html = client.get(reverse("core:curriculo")).content.decode()
+        section = html.split('id="contatos"', 1)[1].split("</section>", 1)[0]
+        for url in PROFILES:
+            assert f'href="{url}"' in section
+        # Link, texto visível e botão de copiar mostram o mesmo e-mail
+        assert f'href="mailto:{EMAIL}">{EMAIL}</a>' in section
+        assert f'data-email="{EMAIL}"' in section
+
+    def test_terminal_and_search_use_the_new_addresses(self, settings):
+        script = settings.STATICFILES_DIRS[0] / "js" / "main.js"
+        code = script.read_text(encoding="utf-8")
+        for url in PROFILES:
+            assert url.removeprefix("https://").removeprefix("www.").rstrip("/") in code
+        assert "davioliveiraes" not in code and "youtube" not in code.lower()
 
     def test_home_does_not_mention_current_job(self, client: Client):
         html = client.get(reverse("core:home")).content.decode()

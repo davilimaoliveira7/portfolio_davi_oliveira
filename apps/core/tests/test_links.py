@@ -56,6 +56,11 @@ class TestHubLinks:
         ]
         assert all(link.external and link.url.startswith("https://") for link in social)
         assert len({link.url for link in social}) == len(social)
+        assert [link.url for link in social] == [
+            "https://www.linkedin.com/in/davilimaoliveira7/",
+            "https://github.com/davilimaoliveira7",
+            "https://instagram.com/davi.lima.oliveira7",
+        ]
 
     def test_every_link_uses_a_known_icon(self):
         links = get_hub_links() + get_social_links()

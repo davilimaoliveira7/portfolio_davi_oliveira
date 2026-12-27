@@ -81,7 +81,7 @@ def get_social_links() -> list[HubLink]:
         [
             HubLink(
                 title="LinkedIn",
-                url="https://www.linkedin.com/in/davioliveiraes/",
+                url="https://www.linkedin.com/in/davilimaoliveira7/",
                 icon="linkedin",
                 external=True,
             ),
@@ -93,7 +93,7 @@ def get_social_links() -> list[HubLink]:
             ),
             HubLink(
                 title="Instagram",
-                url="https://instagram.com/davioliveiraes",
+                url="https://instagram.com/davi.lima.oliveira7",
                 icon="instagram",
                 external=True,
             ),

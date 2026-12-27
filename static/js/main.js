@@ -615,14 +615,14 @@
                 print(t('termWhoami'));
                 break;
             case 'social':
-                print('github.com/davilimaoliveira7\nlinkedin.com/in/davioliveiraes\ninstagram.com/davioliveiraes');
+                print('github.com/davilimaoliveira7\nlinkedin.com/in/davilimaoliveira7\ninstagram.com/davi.lima.oliveira7');
                 break;
             case 'github':
                 openExternal('https://github.com/davilimaoliveira7');
                 print('GitHub ↗');
                 break;
             case 'linkedin':
-                openExternal('https://www.linkedin.com/in/davioliveiraes/');
+                openExternal('https://www.linkedin.com/in/davilimaoliveira7/');
                 print('LinkedIn ↗');
                 break;
             case 'theme':
@@ -708,7 +708,7 @@
         { label: t('switchLanguage', 'Switch to English'), hint: t('language', 'Idioma'), run: switchLanguage },
         { label: t('downloadResume', 'Baixar currículo PDF'), hint: t('pdf', 'PDF'), run: downloadResume },
         { label: 'GitHub', hint: t('link', 'Link'), run: () => openExternal('https://github.com/davilimaoliveira7') },
-        { label: 'LinkedIn', hint: t('link', 'Link'), run: () => openExternal('https://www.linkedin.com/in/davioliveiraes/') },
+        { label: 'LinkedIn', hint: t('link', 'Link'), run: () => openExternal('https://www.linkedin.com/in/davilimaoliveira7/') },
         { label: t('terminal', 'Terminal'), hint: 'Ctrl + `', opensDialog: true, run: () => openTerminal() },
         ...paletteProjects.map((project) => ({
             label: project.title,

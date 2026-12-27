@@ -165,4 +165,4 @@ DEFAULT_FROM_EMAIL = config("EMAIL_HOST_USER", default="")
 EMAIL_TIMEOUT = 10
 
 # Destino das mensagens do formulário de contato
-CONTACT_EMAIL = config("CONTACT_EMAIL", default="davioliveiraes7@gmail.com")
+CONTACT_EMAIL = config("CONTACT_EMAIL", default="davi.lima.oliveiraa7@gmail.com")
