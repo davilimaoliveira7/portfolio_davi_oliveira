@@ -1277,8 +1277,11 @@ msgstr "carousel"
 msgid "Redes sociais"
 msgstr "Social media"
 
-msgid "Trabalho com engenharia de dados e IA aplicada a negócios: levo os dados da ingestão ao indicador e uso LLMs onde eles resolvem um problema concreto. A base é a engenharia de software, minha formação, com backend em Python e Go. A vivência em e-commerce, tráfego pago e rotinas administrativas me ajuda a entender o que cada número significa para a empresa."
-msgstr "I work with data engineering and AI applied to business: I take data from ingestion to indicator and use LLMs where they solve a concrete problem. The foundation is software engineering, my degree, with backend work in Python and Go. My experience in e-commerce, paid traffic, and administrative work helps me understand what each number means to the company."
+msgid "Técnico em Informática e bacharel em Engenharia de Software, atuo com dados, IA aplicada e desenvolvimento backend em Python e Go. Levo os dados da ingestão ao indicador e uso LLMs onde eles resolvem um problema concreto."
+msgstr "With a technical degree in Computing and a bachelor's degree in Software Engineering, I work with data, applied AI, and backend development in Python and Go. I take data from ingestion to indicator and use LLMs where they solve a concrete problem."
+
+msgid "Estou em transição de carreira para a engenharia de dados e sigo me aperfeiçoando na área e em IA aplicada, com estudos e projetos publicados no GitHub. A vivência em e-commerce, tráfego pago e rotinas administrativas e fiscais me ajuda a entender o que cada número significa para a empresa."
+msgstr "I am transitioning my career into data engineering and continue to deepen my skills in the field and in applied AI, with studies and projects published on GitHub. My experience in e-commerce, paid traffic, and administrative and tax work helps me understand what each number means to the company."
 
 msgid "Contexto"
 msgstr "Context"

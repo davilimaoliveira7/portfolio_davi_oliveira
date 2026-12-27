@@ -463,6 +463,34 @@ class TestCurriculoPage:
         assert areas[0] in title and areas[1] in title
         assert areas[0] in og_title and areas[1] in og_title
 
+    @pytest.mark.parametrize(
+        ("language", "openings"),
+        [
+            (
+                "pt-br",
+                [
+                    "Técnico em Informática e bacharel em Engenharia de Software, atuo",
+                    "Estou em transição de carreira para a engenharia de dados",
+                ],
+            ),
+            (
+                "en",
+                [
+                    "With a technical degree in Computing and a bachelor",
+                    "I am transitioning my career into data engineering",
+                ],
+            ),
+        ],
+    )
+    def test_about_has_two_paragraphs(self, client, language, openings):
+        with override(language):
+            html = client.get(reverse("core:curriculo")).content.decode()
+        about = html.split('class="about-note"', 1)[1].split("</section>", 1)[0]
+        paragraphs = re.findall(r"<p>(.*?)</p>", about, re.S)
+        assert len(paragraphs) == 2
+        for paragraph, opening in zip(paragraphs, openings, strict=True):
+            assert paragraph.startswith(opening)
+
     @pytest.mark.parametrize("language", ["pt-br", "en"])
     def test_about_does_not_mention_current_job(self, client, language):
         with override(language):
