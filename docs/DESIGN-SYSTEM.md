@@ -115,7 +115,7 @@ Voltar, categoria, título, resumo, tags e botões; depois a galeria (ou a capa)
 
 ## Hub link-in-bio
 
-Coluna central de 560px: foto pequena (96×120, ou 80×100 no celular), nome, tagline e uma linha de bio. Logo abaixo ficam os botões empilhados (Portfólio & currículo, Projetos, Baixar currículo PDF e Vamos conversar), seguidos dos botões das redes, em 4 colunas no desktop e 2 no celular.
+Coluna central de 560px: foto pequena (96×120, ou 80×100 no celular), nome, tagline e uma linha de bio. Logo abaixo ficam os botões empilhados (Portfólio & currículo, Projetos, Baixar currículo PDF e Vamos conversar), seguidos dos botões das redes, em 3 colunas (2 em telas de até 370px).
 Os 4 botões principais cabem na primeira tela de 360×640 a 1920×1080. Para acrescentar um botão, inclua um `HubLink` em `links.py`, sem mexer no template.
 
 ## Destaque colorido com segurança
