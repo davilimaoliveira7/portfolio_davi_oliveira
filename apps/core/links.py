@@ -18,7 +18,6 @@ HUB_ICONS = (
     "linkedin",
     "github",
     "instagram",
-    "youtube",
 )
 
 # Nome do arquivo baixado, em todos os botões e nos dois idiomas
@@ -96,12 +95,6 @@ def get_social_links() -> list[HubLink]:
                 title="Instagram",
                 url="https://instagram.com/davioliveiraes",
                 icon="instagram",
-                external=True,
-            ),
-            HubLink(
-                title="YouTube",
-                url="https://www.youtube.com/@davioliveiraES",
-                icon="youtube",
                 external=True,
             ),
         ]

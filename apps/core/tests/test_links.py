@@ -53,7 +53,6 @@ class TestHubLinks:
             "LinkedIn",
             "GitHub",
             "Instagram",
-            "YouTube",
         ]
         assert all(link.external and link.url.startswith("https://") for link in social)
         assert len({link.url for link in social}) == len(social)

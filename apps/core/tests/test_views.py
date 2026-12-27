@@ -61,9 +61,14 @@ class TestHomePage:
     def test_home_social_buttons_open_in_new_tab(self, client: Client):
         html = client.get(reverse("core:home")).content.decode()
         social = html.split('<nav class="hub-social"', 1)[1].split("</nav>", 1)[0]
-        for name in ("LinkedIn", "GitHub", "Instagram", "YouTube"):
+        for name in ("LinkedIn", "GitHub", "Instagram"):
             assert name in social
-        assert social.count('target="_blank" rel="noopener"') == 4
+        assert social.count('target="_blank" rel="noopener"') == 3
+
+    @pytest.mark.parametrize("url_name", ["core:home", "core:curriculo"])
+    def test_personal_youtube_channel_is_not_linked(self, client, url_name):
+        html = client.get(reverse(url_name)).content.decode()
+        assert "youtube" not in html.lower()
 
     def test_home_does_not_mention_current_job(self, client: Client):
         html = client.get(reverse("core:home")).content.decode()
@@ -179,8 +184,8 @@ class TestCurriculoPage:
     def test_hero_tech_matches_approved_design(self, client: Client):
         html = client.get(reverse("core:curriculo")).content.decode()
         tech = html.split('class="hero-tech"', 1)[1].split("</p>", 1)[0]
-        for name in ("Python", "Django", "FastAPI", "SQL", "IA"):
-            assert name in tech
+        names = re.findall(r"[A-Za-z]+", re.sub(r"<[^>]*>", " ", tech.split(">", 1)[1]))
+        assert names == ["Python", "SQL", "PostgreSQL", "Airflow", "Go"]
 
     def test_private_apex_repo_is_not_linked(self, client: Client):
         project = Project.objects.get(slug="apex-reports")
@@ -378,18 +383,44 @@ class TestCurriculoPage:
         assert "hero-circuit" not in hero
 
     @pytest.mark.parametrize(
-        "language,lines",
+        "language,title",
         [
-            ("pt-br", ("Software.", "Dados.", "<em>IA aplicada.</em>")),
-            ("en", ("Software.", "Data.", "<em>Applied AI.</em>")),
+            ("pt-br", "Dados.<br>IA aplicada.<br><em>Para negócios.</em>"),
+            ("en", "Data.<br>Applied AI.<br><em>For business.</em>"),
         ],
     )
-    def test_hero_keeps_translated_content(self, client, language, lines):
+    def test_hero_keeps_translated_content(self, client, language, title):
         with override(language):
             html = client.get(reverse("core:curriculo")).content.decode()
         hero = html.split('<section id="inicio"', 1)[1].split("</section>", 1)[0]
-        for line in lines:
-            assert line in hero
+        assert title in hero
+
+    @pytest.mark.parametrize(
+        "language,areas,job",
+        [
+            (
+                "pt-br",
+                ["Engenharia de Dados", "IA Aplicada", "Engenharia de Software"],
+                "Engenheiro de Dados",
+            ),
+            (
+                "en",
+                ["Data Engineering", "Applied AI", "Software Engineering"],
+                "Data Engineer",
+            ),
+        ],
+    )
+    def test_positioning_is_data_and_ai_first(self, client, language, areas, job):
+        with override(language):
+            html = client.get(reverse("core:curriculo")).content.decode()
+        strip = html.split('class="discipline-strip"', 1)[1].split("</ul>", 1)[0]
+        assert re.findall(r"<li>(.*?)</li>", strip) == areas
+        assert f'"jobTitle": "{job}"' in html
+        # Título da aba e do compartilhamento seguem o mesmo posicionamento
+        title = re.search(r"<title>(.*?)</title>", html)[1]
+        og_title = re.search(r'property="og:title" content="(.*?)"', html)[1]
+        assert areas[0] in title and areas[1] in title
+        assert areas[0] in og_title and areas[1] in og_title
 
     @pytest.mark.parametrize("language", ["pt-br", "en"])
     def test_about_does_not_mention_current_job(self, client, language):

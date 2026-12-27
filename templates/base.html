@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta_description %}{% trans 'Davi Oliveira, Engenheiro de Software: desenvolvimento, dados e IA aplicada para resolver problemas reais de negócio.' %}{% endblock %}">
+    <meta name="description" content="{% block meta_description %}{% trans 'Davi Oliveira, Engenharia de Dados e IA Aplicada, para negócios: pipelines e modelos de dados em Python e SQL e IA em produção.' %}{% endblock %}">
     <meta name="color-scheme" content="light dark">
     <title>{% block title %}{% trans "Davi Oliveira - Portfólio" %}{% endblock %}</title>
 
@@ -21,8 +21,8 @@
     <!-- Open Graph / compartilhamento em redes sociais -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Davi Oliveira">
-    <meta property="og:title" content="{% block og_title %}{% trans 'Davi Oliveira, Engenheiro de Software | Dados | IA Aplicada' %}{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}{% trans 'Sistemas e APIs em Python, pipelines de dados confiáveis e IA aplicada a problemas reais de negócio.' %}{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{% trans 'Davi Oliveira | Engenharia de Dados e IA Aplicada' %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% trans 'Pipelines e modelos de dados em Python e SQL e IA em produção, com base de engenharia de software em Python e Go.' %}{% endblock %}">
     <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
     {% block og_image %}<meta property="og:image" content="{{ SITE_URL }}{% static 'images/banner_site.png' %}">
     <meta property="og:image:width" content="1200">
@@ -35,12 +35,11 @@
         "name": "Davi Oliveira",
         "url": "{{ SITE_URL }}/",
         "image": "{{ SITE_URL }}{% static 'images/profile-editorial.webp' %}",
-        "jobTitle": "{% trans 'Engenheiro de Software' %}",
+        "jobTitle": "{% trans 'Engenheiro de Dados' %}",
         "sameAs": [
             "https://github.com/davioliveiraes",
             "https://www.linkedin.com/in/davioliveiraes/",
-            "https://instagram.com/davioliveiraes",
-            "https://www.youtube.com/@davioliveiraES"
+            "https://instagram.com/davioliveiraes"
         ]
     }
     </script>
@@ -124,13 +123,12 @@
                     {% include "core/_brand_icon.html" %}
                     <span class="brand-name">davi<span class="brand-dot">.</span>oliveira</span>
                 </a>
-                <p>{% trans "Software, dados e IA em movimento." %}</p>
+                <p>{% trans "Dados e IA aplicada, para negócios." %}</p>
             </div>
             <div class="footer-social">
                 <a href="https://www.linkedin.com/in/davioliveiraes/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://github.com/davioliveiraes" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://instagram.com/davioliveiraes" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://www.youtube.com/@davioliveiraES" target="_blank" rel="noopener">YouTube</a>
             </div>
         </div>
         <div class="container footer-bottom">
@@ -172,7 +170,7 @@
 
     {% ui_strings %}
     {{ palette_projects|json_script:"palette-projects" }}
-    <script src="{% static 'js/main.js' %}?v=20261226-carrosseis2"></script>
+    <script src="{% static 'js/main.js' %}?v=20261227-dados-ia"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

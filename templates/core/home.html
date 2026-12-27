@@ -3,10 +3,10 @@
 
 {% block body_class %}hub{% endblock %}
 
-{% block title %}Davi Oliveira{% endblock %}
-{% block meta_description %}{% trans 'Davi Oliveira, Engenheiro de Software, Dados e IA: backend em Python, pipelines de dados e aplicações com LLMs.' %}{% endblock %}
-{% block og_title %}Davi Oliveira{% endblock %}
-{% block og_description %}{% trans 'Engenheiro de Software, Dados e IA, com foco em Python.' %}{% endblock %}
+{% block title %}{% trans 'Davi Oliveira | Engenharia de Dados e IA Aplicada' %}{% endblock %}
+{% block meta_description %}{% trans 'Davi Oliveira, Engenharia de Dados e IA Aplicada, para negócios: pipelines e modelos de dados em Python e SQL e IA em produção.' %}{% endblock %}
+{% block og_title %}{% trans 'Davi Oliveira | Engenharia de Dados e IA Aplicada' %}{% endblock %}
+{% block og_description %}{% trans 'Engenharia de Dados e IA Aplicada, para negócios.' %}{% endblock %}
 
 {% block desktop_nav %}
 {% url 'core:curriculo' as curriculo_url %}
@@ -24,8 +24,8 @@
              width="120" height="150" fetchpriority="high"
              alt="{% trans 'Retrato de Davi Oliveira' %}">
         <h1 id="hub-title">Davi Oliveira<span class="accent">.</span></h1>
-        <p class="hub-tagline">{% trans "Desenvolvo software, estruturo dados e" %} <em>{% trans "coloco IA em produção." %}</em></p>
-        <p class="hub-bio">{% trans "Engenheiro de Software, Dados e IA, com foco em Python." %}</p>
+        <p class="hub-tagline">{% trans "Transformo dados dispersos em" %} <em>{% trans "decisões de negócio." %}</em></p>
+        <p class="hub-bio">{% trans "Engenharia de Dados e IA Aplicada, para negócios." %}</p>
     </div>
 
     <nav class="hub-buttons" aria-label="{% trans 'Links' %}">

@@ -615,7 +615,7 @@
                 print(t('termWhoami'));
                 break;
             case 'social':
-                print('github.com/davioliveiraes\nlinkedin.com/in/davioliveiraes\ninstagram.com/davioliveiraes\nyoutube.com/@davioliveiraES');
+                print('github.com/davioliveiraes\nlinkedin.com/in/davioliveiraes\ninstagram.com/davioliveiraes');
                 break;
             case 'github':
                 openExternal('https://github.com/davioliveiraes');

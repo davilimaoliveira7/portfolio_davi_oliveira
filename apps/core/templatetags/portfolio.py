@@ -116,7 +116,7 @@ def ui_strings():
         "termWelcome": _("Bem-vindo ao meu terminal. Digite help para começar."),
         "termHelp": _("Comandos disponíveis:"),
         "termWhoami": _(
-            "Davi Oliveira — Engenheiro de Software, Dados e IA. Python, pipelines e LLMs."
+            "Davi Oliveira — Engenharia de Dados e IA Aplicada. Python, SQL e Go."
         ),
         "termGoing": _("Indo para"),
         "termTheme": _("Tema alternado."),
