@@ -1,6 +1,7 @@
 import json
 import mimetypes
 import re
+from email.header import decode_header, make_header
 from smtplib import SMTPException
 from unittest.mock import patch
 
@@ -782,6 +783,12 @@ class TestContatoView:
         response = client.post(reverse("core:contato"), VALID_CONTACT)
         assert response.status_code == 302
         assert response.url == reverse("core:curriculo") + "?sent=1#contatos"
+
+    def test_email_sender_shows_the_portfolio_name(self, client, mailoutbox):
+        client.post(reverse("core:contato"), VALID_CONTACT)
+        # O cabeçalho sai codificado por causa do acento: decodifica como o Gmail
+        sender = str(make_header(decode_header(mailoutbox[0].message()["From"])))
+        assert sender.startswith("Portfólio Davi Oliveira <")
 
     def test_honeypot_discards_spam_silently(self, client: Client, mailoutbox):
         data = {**VALID_CONTACT, "website": "https://spam.example"}

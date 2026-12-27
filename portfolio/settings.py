@@ -160,7 +160,10 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
-DEFAULT_FROM_EMAIL = config("EMAIL_HOST_USER", default="")
+# Nome que aparece como remetente na caixa de entrada
+DEFAULT_FROM_EMAIL = (
+    f"Portfólio Davi Oliveira <{EMAIL_HOST_USER or 'webmaster@localhost'}>"
+)
 # SMTP travado não pode segurar a request do formulário de contato
 EMAIL_TIMEOUT = 10
 
