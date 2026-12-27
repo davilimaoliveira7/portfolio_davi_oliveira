@@ -22,7 +22,7 @@ header .contact { color: var(--muted); font-size: 8.3pt; line-height: 1.35; }
 h2 {
     font-size: 8.3pt;
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--navy);
     margin: 10pt 0 4.5pt;
