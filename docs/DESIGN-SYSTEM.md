@@ -108,10 +108,20 @@ Voltar, categoria, título, resumo, tags e botões; depois a galeria (ou a capa)
 | `studies` | Estudos em destaque (no lugar de Problema e Solução nas coleções) | Um por linha: `pasta no repositório ou URL \| título \| o que foi praticado \| tecnologias` (as tecnologias, separadas por vírgula, são opcionais e aparecem no carrossel) |
 | `skills` | Habilidades | Separadas por vírgula |
 | `code_note` | Nota sob os botões (ex.: por que o código é privado) | Uma frase |
+| `status` | Selo ao lado da categoria (ex.: "Projeto concluído") | Poucas palavras; vazio para projeto ativo |
 
 - O `slug` sai do título quando fica vazio. Mudar um slug publicado quebra os links já compartilhados.
 - Título, descrição e imagem de compartilhamento são os do próprio projeto.
 - Galeria: a miniatura troca a tela grande, e o clique na tela grande amplia ali mesmo (`<dialog class="lightbox">`), com setas, ← → e Esc. No celular em pé, a imagem ampliada desliza para os lados. Sem JS, os links abrem a imagem.
+
+### Estudo de caso
+
+Um projeto pode trocar a galeria e a ficha por um corpo escrito à mão: basta existir `templates/core/cases/<slug>.html` (hoje, só o do Apex Reports). O topo continua vindo do admin; o corpo fica no template, com os textos em `{% trans %}` e o inglês em `locale/en/LC_MESSAGES/django.po`. Nesse projeto, os blocos da ficha ficam vazios no admin.
+
+- As seções usam a mesma `.project-sheet` (rótulo à esquerda, conteúdo à direita), `.project-flow` e `.project-highlights`.
+- Figura: `{% include "core/_case_figure.html" %}` com `src`, `alt`, `caption`, `width` e `height`. A imagem carrega sob demanda e o clique amplia. Todas as figuras da página dividem uma só `<dialog class="lightbox zoom">`, com setas, ← → e Esc; PDFs e telas altas abrem na largura real e rolam.
+- Vídeo (`.case-video`): MP4 e WebM sem som, com capa. O `main.js` toca quando o vídeo aparece e pausa quando sai da tela; o botão Pausar/Reproduzir fica sempre à vista. Com `prefers-reduced-motion`, ele só toca (e só é baixado) quando a pessoa pede. Sem JS, valem os controles do navegador.
+- Diagrama (`.arch`): lista ordenada em HTML e CSS, três por linha no desktop e uma coluna no celular. Não é imagem.
 
 ## Hub link-in-bio
 

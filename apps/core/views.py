@@ -14,6 +14,8 @@ from django.http import (
     HttpResponsePermanentRedirect,
 )
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template import TemplateDoesNotExist
+from django.template.loader import get_template
 from django.template.response import TemplateResponse
 from django.urls import reverse
 
@@ -140,6 +142,17 @@ def curriculo(request):
     return render(request, "core/curriculo.html", context)
 
 
+def case_template(project):
+    """Template do estudo de caso do projeto (core/cases/<slug>.html), se houver.
+    Ele ocupa o lugar da galeria e da ficha na página do projeto."""
+    name = f"core/cases/{project.slug}.html"
+    try:
+        get_template(name)
+    except TemplateDoesNotExist:
+        return None
+    return name
+
+
 def projeto(request, slug):
     """Página de um projeto, em /projetos/<slug>/."""
     project = get_object_or_404(Project, slug=slug)
@@ -150,6 +163,7 @@ def projeto(request, slug):
         "core/projeto.html",
         {
             "project": project,
+            "case_template": case_template(project),
             # Depois do último, volta ao primeiro; sozinho, não há próximo
             "next_project": following if following != project else None,
             "palette_projects": _palette_projects(projects),

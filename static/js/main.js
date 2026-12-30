@@ -534,6 +534,118 @@
         });
     });
 
+    // ---------- Estudo de caso: figuras que ampliam ----------
+    // Todas as figuras da página (a[data-zoom]) dividem uma só imagem ampliada,
+    // com setas (← →) entre elas. Cada uma informa o seu tamanho: a tela larga
+    // cabe inteira e a página de PDF rola. Sem JS, ou com Ctrl/⌘/Shift +
+    // clique, o link abre a imagem.
+    $$('[data-zoom-lightbox]').forEach((lightbox) => {
+        const links = $$('a[data-zoom]');
+        const view = $('.lightbox-view', lightbox);
+        const large = $('[data-lightbox-image]', lightbox);
+        const caption = $('[data-lightbox-caption]', lightbox);
+        const count = $('[data-lightbox-count]', lightbox);
+        if (!links.length || !large) return;
+        let current = 0;
+
+        function show(index) {
+            current = (index + links.length) % links.length;
+            const link = links[current];
+            const width = Number(link.dataset.width) || 1440;
+            const height = Number(link.dataset.height) || 900;
+            const sameSize = large.getAttribute('width') === String(width)
+                && large.getAttribute('height') === String(height);
+            large.setAttribute('width', width);
+            large.setAttribute('height', height);
+            // A fusão só faz sentido entre imagens do mesmo tamanho
+            if (sameSize) {
+                swapImage(large, link.href);
+            } else {
+                $$('.swap-old', view).forEach((old) => old.remove());
+                large.src = link.href;
+            }
+            large.alt = $('img', link)?.alt || '';
+            caption.textContent = link.dataset.caption || '';
+            count.textContent = `${current + 1} / ${links.length}`;
+            lightbox.style.setProperty('--zoom-width', width + 'px');
+            lightbox.style.setProperty('--zoom-ratio', (width / height).toFixed(4));
+            lightbox.classList.toggle('is-tall', width / height < 1.3);
+            view.scrollTop = 0;
+            view.scrollLeft = 0;
+        }
+
+        links.forEach((link, index) => {
+            link.addEventListener('click', (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                event.preventDefault();
+                show(index);
+                openDialog(lightbox, link);
+            });
+        });
+        $$('[data-lightbox-step]', lightbox).forEach((button) => {
+            button.addEventListener('click', () => show(current + Number(button.dataset.lightboxStep)));
+        });
+        lightbox.addEventListener('keydown', (event) => {
+            const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (step) {
+                if (links.length < 2) return;
+                event.preventDefault();
+                show(current + step);
+                return;
+            }
+            // A página de PDF é mais alta que a janela: ↑ ↓, Page Up/Down, Home
+            // e End rolam a imagem mesmo com o foco num botão da barra
+            if (event.target === view) return;
+            const page = view.clientHeight * 0.9;
+            const move = {
+                ArrowDown: 60, ArrowUp: -60, PageDown: page, PageUp: -page,
+                Home: -view.scrollHeight, End: view.scrollHeight,
+            }[event.key];
+            if (!move) return;
+            event.preventDefault();
+            view.scrollBy({ top: move });
+        });
+    });
+
+    // ---------- Estudo de caso: vídeo de abertura ----------
+    // Sem som e em laço. Toca sozinho só enquanto está à vista e só para quem
+    // não pediu menos animação; o botão pausa e retoma. Sem JS, ficam os
+    // controles do próprio navegador.
+    $$('[data-video]').forEach((box) => {
+        const video = $('video', box);
+        const toggle = $('[data-video-toggle]', box);
+        const label = toggle ? $('span', toggle) : null;
+        if (!video || !toggle || !label) return;
+        let waitForUser = reducedMotion.matches;
+        const play = () => video.play().catch(() => { /* o navegador recusou: o botão continua valendo */ });
+
+        function sync() {
+            const playing = !video.paused;
+            box.classList.toggle('is-playing', playing);
+            label.textContent = playing ? toggle.dataset.pause : toggle.dataset.play;
+        }
+
+        video.controls = false;
+        toggle.hidden = false;
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        toggle.addEventListener('click', () => {
+            waitForUser = !video.paused;
+            if (video.paused) play();
+            else video.pause();
+        });
+        sync();
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting) video.pause();
+                else if (!waitForUser) play();
+            }, { threshold: 0.4 }).observe(video);
+        } else if (!waitForUser) {
+            play();
+        }
+    });
+
     // ---------- Terminal (visual: nunca executa nada de verdade) ----------
     const terminal = $('#terminal');
     const terminalOutput = $('#terminal-output');

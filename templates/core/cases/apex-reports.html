@@ -1,0 +1,228 @@
+{% load static i18n %}
+{# Estudo de caso do Apex Reports, encerrado em 29/12/2026. Entra na página do projeto no lugar da galeria e da ficha (views.case_template). O texto em inglês fica em locale/en/LC_MESSAGES/django.po. Todas as imagens usam dados fictícios. #}
+{% with img="images/projects/apex-reports-" %}
+
+{# Sem JS o vídeo fica com os controles do navegador; com JS, toca sozinho só sem "reduzir animações" (main.js) #}
+<figure class="case-video" data-video>
+    <div class="case-video-frame">
+        <video muted loop playsinline controls preload="none" width="1000" height="626" poster="{% static 'images/projects/apex-reports-demo-capa.webp' %}" aria-label="{% trans 'Vídeo sem som: o gestor abre a Análise Geral, lê a planilha de exemplo, revisa os números e o texto e chega ao PDF.' %}">
+            <source src="{% static 'images/projects/apex-reports-demo.webm' %}" type="video/webm">
+            <source src="{% static 'images/projects/apex-reports-demo.mp4' %}" type="video/mp4">
+            <a href="{% static 'images/projects/apex-reports-demo.mp4' %}">{% trans "Abrir o vídeo" %}</a>
+        </video>
+        <button type="button" class="video-toggle" data-video-toggle data-play="{% trans 'Reproduzir vídeo' %}" data-pause="{% trans 'Pausar vídeo' %}" hidden>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.5v13H7zm6.5 0H17v13h-3.5z"/></svg>
+            <span>{% trans "Reproduzir vídeo" %}</span>
+        </button>
+    </div>
+    <figcaption class="gallery-bar"><span class="gallery-caption">{% trans "Vídeo: do arquivo exportado ao PDF, em 36 segundos." %}</span></figcaption>
+</figure>
+<p class="case-notice"><span class="short-line" aria-hidden="true"></span>{% trans "Todas as telas e relatórios desta página usam loja e números fictícios." %}</p>
+
+<div class="project-sheet">
+    <section>
+        <h2 class="eyebrow">{% trans "Resumo" %}</h2>
+        <dl class="case-facts">
+            <div><dt>{% trans "O que é" %}</dt><dd>{% trans "Sistema web que transforma o arquivo exportado do Meta Ads, a plataforma de anúncios do Facebook e do Instagram, em relatórios PDF e mensagens para o cliente." %}</dd></div>
+            <div><dt>{% trans "Para quem" %}</dt><dd>{% trans "Feito para gestores de tráfego pago, que administram campanhas de anúncios. Usei na minha rotina na Apex Acelera." %}</dd></div>
+            <div><dt>{% trans "Meu papel" %}</dt><dd>{% trans "Responsável pelo projeto inteiro: produto, desenvolvimento, testes, deploy e operação." %}</dd></div>
+            <div><dt>{% trans "Período" %}</dt><dd>{% trans "Julho a dezembro de 2026." %}</dd></div>
+            <div><dt>{% trans "Situação" %}</dt><dd>{% trans "Concluído. Foi usado em produção e saiu do ar em 29/12/2026." %}</dd></div>
+            <div><dt>{% trans "Tecnologias" %}</dt><dd><ul class="sheet-skills"><li>Python 3.12</li><li>Django</li><li>PostgreSQL</li><li>{% trans "React e Vite (login)" %}</li><li>openpyxl</li><li>PyMuPDF</li><li>WeasyPrint</li><li>Matplotlib</li><li>{% trans "API da OpenAI" %}</li><li>Docker</li><li>Nginx</li><li>Gunicorn</li><li>systemd</li></ul></dd></div>
+        </dl>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Problema" %}</h2>
+        <div class="case-body">
+            <p>{% trans "O gestor de tráfego pago montava cada relatório de Meta Ads à mão. Juntava os números, fazia as contas, montava o documento e escrevia a análise." %}</p>
+            <p>{% trans "Os dados saíam do Meta Ads em planilhas e em PDFs de cobrança. Cada documento começava do zero, sem padrão visual entre clientes." %}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Solução" %}</h2>
+        <div class="case-body">
+            <ol class="project-flow">
+                <li><strong>{% trans "Envia o arquivo" %}</strong><span>{% trans "O export do Meta Ads, em planilha XLSX." %}</span></li>
+                <li><strong>{% trans "Revisa a análise" %}</strong><span>{% trans "Confere os números e edita o texto." %}</span></li>
+                <li><strong>{% trans "Baixa o PDF" %}</strong><span>{% trans "Com a identidade visual da agência." %}</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "As cinco análises" %}</h2>
+        <div class="case-analyses">
+            <article class="case-analysis">
+                <div>
+                    <h3>{% trans "Geral" %}</h3>
+                    <p class="case-question">{% trans "Como foi o período, do alcance à conversão?" %}</p>
+                </div>
+                {% trans "Tela da Análise Geral: investimento, conversas iniciadas e custo por resultado, seguidos das métricas do topo e do meio do funil." as alt %}
+                {% trans "Análise Geral: números lidos da planilha, por etapa do funil." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"analise-geral.webp" width=1440 height=900 %}
+            </article>
+            <article class="case-analysis">
+                <div>
+                    <h3>{% trans "Desempenho" %}</h3>
+                    <p class="case-question">{% trans "Quais campanhas trouxeram resultado, e a que custo?" %}</p>
+                </div>
+                {% trans "Tela da Análise de Desempenho: campanhas marcadas para o relatório e métricas do período, como resultados, custo por resultado e valor gasto." as alt %}
+                {% trans "Desempenho: campanhas incluídas e métricas do período." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"analise-desempenho.webp" width=1440 height=900 %}
+            </article>
+            <article class="case-analysis">
+                <div>
+                    <h3>{% trans "Verba" %}</h3>
+                    <p class="case-question">{% trans "O orçamento configurado bate com o contratado?" %}</p>
+                    <p>{% trans "Também lê os recibos do Meta e monta o relatório de cobrança." %}</p>
+                </div>
+                {% trans "Tela da Análise de Verba: valor contratado, orçamento diário, investimento realizado e o texto da análise, que pode ser editado." as alt %}
+                {% trans "Verba: contratado, orçamento diário e investimento realizado." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"analise-verba.webp" width=1440 height=900 %}
+            </article>
+            <article class="case-analysis">
+                <div>
+                    <h3>{% trans "Rastreamento" %}</h3>
+                    <p class="case-question">{% trans "Onde a pessoa para, entre o clique e a página?" %}</p>
+                </div>
+                {% trans "Tela da Análise de Rastreamento: principal ponto de atenção, anúncios incluídos e a jornada do anúncio a partir do clique." as alt %}
+                {% trans "Rastreamento: principal ponto de atenção e jornada do anúncio." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"analise-rastreamento.webp" width=1440 height=900 %}
+            </article>
+            <article class="case-analysis">
+                <div>
+                    <h3>{% trans "Leitura Rápida" %}</h3>
+                    <p class="case-question">{% trans "O que mandar agora no WhatsApp do cliente?" %}</p>
+                    <p>{% trans "A IA lê a planilha, o PDF ou o print e escreve a mensagem. O gestor revisa antes de enviar." %}</p>
+                </div>
+                {% trans "Tela da Leitura Rápida: pedido de um resumo do mês e a mensagem de WhatsApp escrita pela IA, com botão para copiar." as alt %}
+                {% trans "Leitura Rápida: mensagem escrita pela IA, pronta para revisar e copiar." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"leitura-rapida.webp" width=1440 height=900 %}
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Relatórios em PDF" %}</h2>
+        <div class="case-body">
+            <p>{% trans "Quatro análises geram PDF com a identidade da agência, e a Verba também gera o relatório de cobrança. Desempenho, Verba e Rastreamento podem reunir de 2 a 20 campanhas da mesma conta em um só documento." %}</p>
+            <ul class="case-pdfs">
+                <li>
+                    {% trans "PDF do Relatório de Tráfego Pago, da Análise Geral: funil de vendas, desempenho por campanha com gráfico e o texto da análise." as alt %}
+                    {% trans "Geral" as caption %}
+                    {% include "core/_case_figure.html" with src=img|add:"pdf-geral.webp" width=910 height=1287 %}
+                </li>
+                <li>
+                    {% trans "PDF do Relatório de Desempenho: nove métricas do período, tabela por campanha, gráfico de participação e o texto da análise." as alt %}
+                    {% trans "Desempenho" as caption %}
+                    {% include "core/_case_figure.html" with src=img|add:"pdf-desempenho.webp" width=910 height=1287 %}
+                </li>
+                <li>
+                    {% trans "Trecho do PDF do Relatório de Verba: visão geral com contratado, orçamento diário e investimento, e a tabela de verba por campanha." as alt %}
+                    {% trans "Verba (trecho)" as caption %}
+                    {% include "core/_case_figure.html" with src=img|add:"pdf-verba.webp" width=910 height=774 %}
+                </li>
+                <li>
+                    {% trans "PDF do Relatório de Rastreamento: principal ponto de atenção, jornada do anúncio em quatro etapas e tabelas por anúncio." as alt %}
+                    {% trans "Rastreamento" as caption %}
+                    {% include "core/_case_figure.html" with src=img|add:"pdf-rastreamento.webp" width=910 height=1287 %}
+                </li>
+                <li>
+                    {% trans "PDF do Relatório de Cobrança: conta anunciante, transações por forma de pagamento e os recibos do Meta." as alt %}
+                    {% trans "Cobrança" as caption %}
+                    {% include "core/_case_figure.html" with src=img|add:"pdf-cobranca.webp" width=910 height=1287 %}
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "IA nos relatórios em PDF" %}</h2>
+        <div class="case-body">
+            <ol class="project-flow">
+                <li><strong>{% trans "O código calcula" %}</strong><span>{% trans "Métricas, taxas e custos saem do Python." %}</span></li>
+                <li><strong>{% trans "A IA interpreta" %}</strong><span>{% trans "Recebe a ficha de dados, com os números já calculados, e escreve a análise." %}</span></li>
+                <li><strong>{% trans "O código confere" %}</strong><span>{% trans "Compara os números do texto com os dados do período. Texto recusado gera uma nova tentativa. Se ela também falhar, o relatório mantém o texto que já tinha." %}</span></li>
+                <li><strong>{% trans "O gestor revisa" %}</strong><span>{% trans "Lê, edita e decide o que vai para o cliente." %}</span></li>
+            </ol>
+            <p>{% trans "Nos PDFs a IA é opcional. Sem ela, o relatório sai com texto escrito por regras." %}</p>
+            <p>{% trans "A Leitura Rápida é diferente: a IA lê o arquivo e também faz contas. O sistema compara os números com os que ele mesmo leu e avisa quando divergem." %}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Arquitetura" %}</h2>
+        <div class="case-body">
+            {# Diagrama em HTML: a lista já está na ordem do fluxo, para quem usa leitor de tela #}
+            <ol class="arch" aria-label="{% trans 'Caminho de um relatório' %}">
+                <li><span class="arch-node">{% trans "Gestor" %}</span></li>
+                <li><span class="arch-node">Nginx</span></li>
+                <li><span class="arch-node">{% trans "Gunicorn e Django" %}</span><span class="arch-chip">PostgreSQL</span></li>
+                <li><span class="arch-node">{% trans "Leitura do arquivo e cálculo" %}</span></li>
+                <li><span class="arch-node">{% trans "Ficha de dados" %}</span></li>
+                <li><span class="arch-node">OpenAI</span><span class="arch-chip">{% trans "opcional" %}</span></li>
+                <li><span class="arch-node">{% trans "Conferência" %}</span></li>
+                <li><span class="arch-node">{% trans "Revisão" %}</span></li>
+                <li><span class="arch-node">PDF</span></li>
+            </ol>
+            <p class="arch-aside"><span class="arch-chip">{% trans "Timer do systemd" %}</span><span class="arch-arrow" aria-hidden="true">→</span><span class="arch-chip">{% trans "Custo oficial da OpenAI" %}</span></p>
+            <p>{% trans "O caminho de um relatório, do envio do arquivo ao PDF. O Django usa o PostgreSQL, e um timer do systemd lê o custo oficial da OpenAI." %}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Infraestrutura" %}</h2>
+        <dl class="project-highlights">
+            <div><dt>{% trans "VPS Ubuntu" %}</dt><dd>{% trans "Servidor virtual único, com o PostgreSQL no próprio servidor." %}</dd></div>
+            <div><dt>Nginx</dt><dd>{% trans "Servidor web na frente da aplicação. Cuidava do HTTPS, dos arquivos estáticos e do limite de requisições no login." %}</dd></div>
+            <div><dt>Gunicorn</dt><dd>{% trans "Executava o Django por socket Unix, um arquivo local, sem porta aberta." %}</dd></div>
+            <div><dt>systemd</dt><dd>{% trans "Gerenciador de serviços do Linux. Mantinha o serviço web e lia os custos de hora em hora." %}</dd></div>
+            <div><dt>Docker Compose</dt><dd>{% trans "Ambiente local com banco, backend e frontend." %}</dd></div>
+            <div><dt>Deploy</dt><dd>{% trans "Um comando, que recusava alteração pendente, aplicava as migrations (mudanças no banco), conferia o login por HTTPS e parava se houvesse erro." %}</dd></div>
+        </dl>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Gestão" %}</h2>
+        <div class="case-body">
+            <p>{% trans "O sistema tinha dois papéis. O Master podia cadastrar gestores e distribuir créditos de IA; o Gestor podia usar as análises com o próprio saldo." %}</p>
+            <p>{% trans "O custo de cada chamada era reservado antes de ela acontecer e depois corrigido pelo valor oficial da OpenAI." %}</p>
+            <div class="case-pair">
+                {% trans "Tela de gestores na conta Master: lista de acessos com saldo e consumo de créditos de IA, e o histórico das ações." as alt %}
+                {% trans "Gestores, na conta Master: acessos, saldo de IA e histórico." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"painel-gestores.webp" width=1440 height=900 %}
+                {% trans "Tela de créditos de IA: saldo na OpenAI, duração estimada, gasto do mês, gráfico de gasto por dia e avisos." as alt %}
+                {% trans "Créditos de IA: saldo, gasto do mês e gasto por dia." as caption %}
+                {% include "core/_case_figure.html" with src=img|add:"creditos-de-ia.webp" width=1440 height=1160 %}
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Decisões técnicas e aprendizados" %}</h2>
+        <dl class="project-highlights">
+            <div><dt>{% trans "Nos relatórios, o número sai do código, nunca da IA" %}</dt><dd>{% trans "Métricas, taxas e custos são calculados em Python. A IA só escreve sobre eles." %}</dd></div>
+            <div><dt>{% trans "O relatório não depende da IA" %}</dt><dd>{% trans "Sem ela, o PDF sai com o texto escrito por regras." %}</dd></div>
+            <div><dt>{% trans "Conferir um texto é mais difícil que gerar" %}</dt><dd>{% trans "Gerar é uma chamada. Conferir exige comparar cada número do texto com os dados e recusar o que não bate." %}</dd></div>
+            <div><dt>{% trans "Dado ausente não é zero" %}</dt><dd>{% trans "O que não veio no arquivo continua ausente. Nada é preenchido." %}</dd></div>
+        </dl>
+    </section>
+</div>
+
+{# Uma só imagem ampliada para todas as figuras da página, com setas entre elas #}
+<dialog class="lightbox zoom" data-zoom-lightbox aria-label="{% trans 'Imagem ampliada' %}">
+    <div class="lightbox-view" tabindex="0" role="group" aria-label="{% trans 'Imagem ampliada' %}">
+        <img src="{% static 'images/projects/apex-reports-analise-geral.webp' %}" width="1440" height="900" loading="lazy" decoding="async" alt="" data-lightbox-image>
+    </div>
+    <div class="lightbox-bar">
+        <p class="gallery-caption" data-lightbox-caption aria-live="polite"></p>
+        <span class="lightbox-count" data-lightbox-count aria-hidden="true"></span>
+        <button type="button" class="icon-btn" data-lightbox-step="-1" aria-label="{% trans 'Anterior' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <button type="button" class="icon-btn" data-lightbox-step="1" aria-label="{% trans 'Próximo' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" class="icon-btn dialog-close" aria-label="{% trans 'Fechar' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+</dialog>
+{% endwith %}

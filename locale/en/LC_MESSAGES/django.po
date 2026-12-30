@@ -1379,3 +1379,322 @@ msgstr "The address may have changed or been mistyped. You can continue from her
 
 msgid "Ir para o início"
 msgstr "Go to the home page"
+
+# Estudo de caso do Apex Reports (templates/core/cases/apex-reports.html)
+msgid "Vídeo sem som: o gestor abre a Análise Geral, lê a planilha de exemplo, revisa os números e o texto e chega ao PDF."
+msgstr "Silent video: the manager opens the Overview analysis, loads the sample spreadsheet, reviews the figures and the text, and gets the PDF."
+
+msgid "Abrir o vídeo"
+msgstr "Open the video"
+
+msgid "Reproduzir vídeo"
+msgstr "Play video"
+
+msgid "Pausar vídeo"
+msgstr "Pause video"
+
+msgid "Vídeo: do arquivo exportado ao PDF, em 36 segundos."
+msgstr "Video: from the exported file to the PDF, in 36 seconds."
+
+msgid "Todas as telas e relatórios desta página usam loja e números fictícios."
+msgstr "Every screen and report on this page uses a fictional store and made-up figures."
+
+msgid "Resumo"
+msgstr "Summary"
+
+msgid "O que é"
+msgstr "What it is"
+
+msgid "Sistema web que transforma o arquivo exportado do Meta Ads, a plataforma de anúncios do Facebook e do Instagram, em relatórios PDF e mensagens para o cliente."
+msgstr "A web system that turns the file exported from Meta Ads, the advertising platform for Facebook and Instagram, into PDF reports and client messages."
+
+msgid "Para quem"
+msgstr "Who it's for"
+
+msgid "Feito para gestores de tráfego pago, que administram campanhas de anúncios. Usei na minha rotina na Apex Acelera."
+msgstr "Built for paid traffic managers, the people who run ad campaigns. I used it in my own day-to-day work at Apex Acelera."
+
+msgid "Meu papel"
+msgstr "My role"
+
+msgid "Responsável pelo projeto inteiro: produto, desenvolvimento, testes, deploy e operação."
+msgstr "Responsible for the whole project: product, development, testing, deployment, and operations."
+
+msgid "Julho a dezembro de 2026."
+msgstr "July to December 2026."
+
+msgid "Situação"
+msgstr "Status"
+
+msgid "Concluído. Foi usado em produção e saiu do ar em 29/12/2026."
+msgstr "Completed. It was used in production and taken offline on December 29, 2026."
+
+msgid "React e Vite (login)"
+msgstr "React and Vite (login)"
+
+msgid "API da OpenAI"
+msgstr "OpenAI API"
+
+msgid "O gestor de tráfego pago montava cada relatório de Meta Ads à mão. Juntava os números, fazia as contas, montava o documento e escrevia a análise."
+msgstr "A paid traffic manager built every Meta Ads report by hand: gathering the numbers, doing the math, laying out the document, and writing the analysis."
+
+msgid "Os dados saíam do Meta Ads em planilhas e em PDFs de cobrança. Cada documento começava do zero, sem padrão visual entre clientes."
+msgstr "The data came out of Meta Ads as spreadsheets and billing PDFs. Each document started from scratch, with no visual standard from one client to the next."
+
+msgid "Envia o arquivo"
+msgstr "Upload the file"
+
+msgid "O export do Meta Ads, em planilha XLSX."
+msgstr "The Meta Ads export, as an XLSX spreadsheet."
+
+msgid "Revisa a análise"
+msgstr "Review the analysis"
+
+msgid "Confere os números e edita o texto."
+msgstr "Check the figures and edit the text."
+
+msgid "Baixa o PDF"
+msgstr "Download the PDF"
+
+msgid "Com a identidade visual da agência."
+msgstr "In the agency's visual identity."
+
+msgid "As cinco análises"
+msgstr "The five analyses"
+
+msgid "Geral"
+msgstr "Overview"
+
+msgid "Como foi o período, do alcance à conversão?"
+msgstr "How did the period go, from reach to conversion?"
+
+msgid "Tela da Análise Geral: investimento, conversas iniciadas e custo por resultado, seguidos das métricas do topo e do meio do funil."
+msgstr "Overview analysis screen: spend, conversations started, and cost per result, followed by top- and mid-funnel metrics."
+
+msgid "Análise Geral: números lidos da planilha, por etapa do funil."
+msgstr "Overview: figures read from the spreadsheet, by funnel stage."
+
+msgid "Desempenho"
+msgstr "Performance"
+
+msgid "Quais campanhas trouxeram resultado, e a que custo?"
+msgstr "Which campaigns delivered results, and at what cost?"
+
+msgid "Tela da Análise de Desempenho: campanhas marcadas para o relatório e métricas do período, como resultados, custo por resultado e valor gasto."
+msgstr "Performance analysis screen: the campaigns selected for the report and the period's metrics, such as results, cost per result, and amount spent."
+
+msgid "Desempenho: campanhas incluídas e métricas do período."
+msgstr "Performance: the campaigns included and the period's metrics."
+
+msgid "Verba"
+msgstr "Budget"
+
+msgid "O orçamento configurado bate com o contratado?"
+msgstr "Does the configured budget match what was contracted?"
+
+msgid "Também lê os recibos do Meta e monta o relatório de cobrança."
+msgstr "It also reads Meta's receipts and builds the billing report."
+
+msgid "Tela da Análise de Verba: valor contratado, orçamento diário, investimento realizado e o texto da análise, que pode ser editado."
+msgstr "Budget analysis screen: contracted amount, daily budget, actual spend, and the analysis text, which can be edited."
+
+msgid "Verba: contratado, orçamento diário e investimento realizado."
+msgstr "Budget: contracted amount, daily budget, and actual spend."
+
+msgid "Rastreamento"
+msgstr "Tracking"
+
+msgid "Onde a pessoa para, entre o clique e a página?"
+msgstr "Where do people drop off between the click and the page?"
+
+msgid "Tela da Análise de Rastreamento: principal ponto de atenção, anúncios incluídos e a jornada do anúncio a partir do clique."
+msgstr "Tracking analysis screen: the main point of attention, the ads included, and the ad's journey starting at the click."
+
+msgid "Rastreamento: principal ponto de atenção e jornada do anúncio."
+msgstr "Tracking: the main point of attention and the ad's journey."
+
+msgid "Leitura Rápida"
+msgstr "Quick Read"
+
+msgid "O que mandar agora no WhatsApp do cliente?"
+msgstr "What should go to the client on WhatsApp right now?"
+
+msgid "A IA lê a planilha, o PDF ou o print e escreve a mensagem. O gestor revisa antes de enviar."
+msgstr "The AI reads the spreadsheet, PDF, or screenshot and writes the message. The manager reviews it before sending."
+
+msgid "Tela da Leitura Rápida: pedido de um resumo do mês e a mensagem de WhatsApp escrita pela IA, com botão para copiar."
+msgstr "Quick Read screen: a request for a monthly summary and the WhatsApp message written by the AI, with a copy button."
+
+msgid "Leitura Rápida: mensagem escrita pela IA, pronta para revisar e copiar."
+msgstr "Quick Read: a message written by the AI, ready to review and copy."
+
+msgid "Relatórios em PDF"
+msgstr "PDF reports"
+
+msgid "Quatro análises geram PDF com a identidade da agência, e a Verba também gera o relatório de cobrança. Desempenho, Verba e Rastreamento podem reunir de 2 a 20 campanhas da mesma conta em um só documento."
+msgstr "Four analyses produce a PDF in the agency's visual identity, and Budget also produces the billing report. Performance, Budget, and Tracking can combine 2 to 20 campaigns from the same account in a single document."
+
+msgid "PDF do Relatório de Tráfego Pago, da Análise Geral: funil de vendas, desempenho por campanha com gráfico e o texto da análise."
+msgstr "Paid Traffic Report PDF, from the Overview analysis: sales funnel, performance by campaign with a chart, and the analysis text."
+
+msgid "PDF do Relatório de Desempenho: nove métricas do período, tabela por campanha, gráfico de participação e o texto da análise."
+msgstr "Performance Report PDF: nine metrics for the period, a table by campaign, a share chart, and the analysis text."
+
+msgid "Trecho do PDF do Relatório de Verba: visão geral com contratado, orçamento diário e investimento, e a tabela de verba por campanha."
+msgstr "Excerpt of the Budget Report PDF: an overview with contracted amount, daily budget, and spend, and the budget-by-campaign table."
+
+msgid "Verba (trecho)"
+msgstr "Budget (excerpt)"
+
+msgid "PDF do Relatório de Rastreamento: principal ponto de atenção, jornada do anúncio em quatro etapas e tabelas por anúncio."
+msgstr "Tracking Report PDF: the main point of attention, the ad's journey in four stages, and tables by ad."
+
+msgid "PDF do Relatório de Cobrança: conta anunciante, transações por forma de pagamento e os recibos do Meta."
+msgstr "Billing Report PDF: advertiser account, transactions by payment method, and Meta's receipts."
+
+msgid "Cobrança"
+msgstr "Billing"
+
+msgid "IA nos relatórios em PDF"
+msgstr "AI in the PDF reports"
+
+msgid "O código calcula"
+msgstr "Code calculates"
+
+msgid "Métricas, taxas e custos saem do Python."
+msgstr "Metrics, rates, and costs come from Python."
+
+msgid "A IA interpreta"
+msgstr "AI interprets"
+
+msgid "Recebe a ficha de dados, com os números já calculados, e escreve a análise."
+msgstr "It gets a data sheet with the figures already calculated and writes the analysis."
+
+msgid "O código confere"
+msgstr "Code checks"
+
+msgid "Compara os números do texto com os dados do período. Texto recusado gera uma nova tentativa. Se ela também falhar, o relatório mantém o texto que já tinha."
+msgstr "It compares the figures in the text with the period's data. A rejected text triggers one more attempt. If that fails too, the report keeps the text it already had."
+
+msgid "O gestor revisa"
+msgstr "The manager reviews"
+
+msgid "Lê, edita e decide o que vai para o cliente."
+msgstr "They read, edit, and decide what goes to the client."
+
+msgid "Nos PDFs a IA é opcional. Sem ela, o relatório sai com texto escrito por regras."
+msgstr "AI is optional in the PDFs. Without it, the report goes out with rule-based text."
+
+msgid "A Leitura Rápida é diferente: a IA lê o arquivo e também faz contas. O sistema compara os números com os que ele mesmo leu e avisa quando divergem."
+msgstr "The Quick Read works differently: the AI reads the file and also does the math. The system compares those figures with the ones it read itself and flags any mismatch."
+
+msgid "Arquitetura"
+msgstr "Architecture"
+
+msgid "Caminho de um relatório"
+msgstr "Path of a report"
+
+msgid "Gestor"
+msgstr "Manager"
+
+msgid "Gunicorn e Django"
+msgstr "Gunicorn and Django"
+
+msgid "Leitura do arquivo e cálculo"
+msgstr "File parsing and calculation"
+
+msgid "Ficha de dados"
+msgstr "Data sheet"
+
+msgid "opcional"
+msgstr "optional"
+
+msgid "Conferência"
+msgstr "Check"
+
+msgid "Revisão"
+msgstr "Review"
+
+msgid "Timer do systemd"
+msgstr "systemd timer"
+
+msgid "Custo oficial da OpenAI"
+msgstr "Official OpenAI cost"
+
+msgid "O caminho de um relatório, do envio do arquivo ao PDF. O Django usa o PostgreSQL, e um timer do systemd lê o custo oficial da OpenAI."
+msgstr "The path of a report, from file upload to PDF. Django uses PostgreSQL, and a systemd timer reads the official OpenAI cost."
+
+msgid "Infraestrutura"
+msgstr "Infrastructure"
+
+msgid "VPS Ubuntu"
+msgstr "Ubuntu VPS"
+
+msgid "Servidor virtual único, com o PostgreSQL no próprio servidor."
+msgstr "A single virtual server, with PostgreSQL on the same machine."
+
+msgid "Servidor web na frente da aplicação. Cuidava do HTTPS, dos arquivos estáticos e do limite de requisições no login."
+msgstr "The web server in front of the application. It handled HTTPS, static files, and rate limiting on the login."
+
+msgid "Executava o Django por socket Unix, um arquivo local, sem porta aberta."
+msgstr "It ran Django over a Unix socket, a local file, with no open port."
+
+msgid "Gerenciador de serviços do Linux. Mantinha o serviço web e lia os custos de hora em hora."
+msgstr "The Linux service manager. It kept the web service running and read the costs every hour."
+
+msgid "Ambiente local com banco, backend e frontend."
+msgstr "The local environment, with database, backend, and frontend."
+
+msgid "Um comando, que recusava alteração pendente, aplicava as migrations (mudanças no banco), conferia o login por HTTPS e parava se houvesse erro."
+msgstr "One command. It refused to run with pending changes, applied the migrations (database changes), checked the login over HTTPS, and stopped on any error."
+
+msgid "Gestão"
+msgstr "Administration"
+
+msgid "O sistema tinha dois papéis. O Master podia cadastrar gestores e distribuir créditos de IA; o Gestor podia usar as análises com o próprio saldo."
+msgstr "The system had two roles. The Master could register managers and hand out AI credits; a Manager could run the analyses using their own balance."
+
+msgid "O custo de cada chamada era reservado antes de ela acontecer e depois corrigido pelo valor oficial da OpenAI."
+msgstr "The cost of each call was reserved before it happened, then corrected to the official OpenAI amount."
+
+msgid "Tela de gestores na conta Master: lista de acessos com saldo e consumo de créditos de IA, e o histórico das ações."
+msgstr "Managers screen on the Master account: each manager's access, AI credit balance and usage, and the action history."
+
+msgid "Gestores, na conta Master: acessos, saldo de IA e histórico."
+msgstr "Managers, on the Master account: access, AI balances, and history."
+
+msgid "Tela de créditos de IA: saldo na OpenAI, duração estimada, gasto do mês, gráfico de gasto por dia e avisos."
+msgstr "AI credits screen: OpenAI balance, estimated runway, the month's spend, a daily spend chart, and alerts."
+
+msgid "Créditos de IA: saldo, gasto do mês e gasto por dia."
+msgstr "AI credits: balance, the month's spend, and daily spend."
+
+msgid "Decisões técnicas e aprendizados"
+msgstr "Technical decisions and lessons"
+
+msgid "Nos relatórios, o número sai do código, nunca da IA"
+msgstr "In the reports, numbers come from code, never from the AI"
+
+msgid "Métricas, taxas e custos são calculados em Python. A IA só escreve sobre eles."
+msgstr "Metrics, rates, and costs are calculated in Python. The AI only writes about them."
+
+msgid "O relatório não depende da IA"
+msgstr "The report doesn't depend on the AI"
+
+msgid "Sem ela, o PDF sai com o texto escrito por regras."
+msgstr "Without it, the PDF goes out with the rule-based text."
+
+msgid "Conferir um texto é mais difícil que gerar"
+msgstr "Checking a text is harder than generating it"
+
+msgid "Gerar é uma chamada. Conferir exige comparar cada número do texto com os dados e recusar o que não bate."
+msgstr "Generating is one call. Checking means comparing every figure in the text with the data and rejecting whatever doesn't match."
+
+msgid "Dado ausente não é zero"
+msgstr "Missing data is not zero"
+
+msgid "O que não veio no arquivo continua ausente. Nada é preenchido."
+msgstr "What isn't in the file stays missing. Nothing gets filled in."
+
+msgid "Situação (EN)"
+msgstr "Status (EN)"

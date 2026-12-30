@@ -10,11 +10,15 @@ from django.utils import translation
 import pytest
 
 from apps.core.models import Certification, Experience, Project, SkillCategory
+from apps.core.views import case_template
 
 positioning = import_module("apps.core.migrations.0050_data_engineering_and_applied_ai")
 # As migrações até a 0049 localizam os projetos pelo usuário antigo do GitHub:
 # para testá-las, a 0051 é desfeita antes, como na reversão de verdade
 github_username = import_module("apps.core.migrations.0051_github_username")
+# A 0053 trocou a página do Apex Reports pelo estudo de caso e esvaziou a ficha:
+# as migrações anteriores do projeto são testadas com ela desfeita
+case_study = import_module("apps.core.migrations.0053_apex_reports_case_study")
 
 
 def _undo_hiper_split(editor):
@@ -122,54 +126,51 @@ class TestProjectHelpers:
                     for item in project.gallery_list:
                         assert (settings.BASE_DIR / "static" / item["src"]).exists()
 
-    def test_apex_gallery_goes_from_dashboard_to_login(self):
+    def test_apex_is_a_closed_project_with_a_case_study(self):
         project = Project.objects.get(title="Apex Acelera | Reports")
-        srcs = [item["src"] for item in project.gallery_list]
-        assert srcs == [
-            "images/projects/apex-reports-painel.webp",
-            "images/projects/apex-reports-geral.webp",
-            "images/projects/apex-reports-leitura.webp",
-            "images/projects/apex-reports-gestores.webp",
-            "images/projects/apex-reports-login.webp",
-        ]
-        assert all(item["caption"] for item in project.gallery_list)
-        # As telas com números ou pessoas deixam claro que são dados fictícios
-        for index in (1, 3):
-            assert "fictícios" in project.gallery_list[index]["caption"]
+        # Saiu do ar em 29/12/2026: sem link, com o selo e o uso no passado
+        assert project.live_url == ""
+        assert (project.status, project.status_en) == (
+            "Projeto concluído",
+            "Completed project",
+        )
+        assert "Em produção até dez/2026, com 3 mil+ testes." in project.description
+        assert "In production until Dec 2026" in project.description_en
+        assert "3,000+ tests." in project.description_en
+        assert project.code_note == "O código é privado."
+        assert project.code_note_en == "The source code is private."
         with translation.override("en"):
-            assert [item["src"] for item in project.gallery_list] == srcs
-            for index in (1, 3):
-                assert "fictional" in project.gallery_list[index]["caption"]
-            assert project.gallery_list[4]["caption"].startswith("Team login")
+            assert project.status_i18n == "Completed project"
+        # O estudo de caso ocupa o lugar da galeria e da ficha
+        assert case_template(project) == "core/cases/apex-reports.html"
+        assert project.gallery_list == []
+        for field in ("context", "problem", "flow", "solution", "highlights", "skills"):
+            assert getattr(project, field) == "", field
+            assert getattr(project, f"{field}_en") == "", field
 
-    def test_apex_copy_matches_the_current_system(self):
-        project = Project.objects.get(title="Apex Acelera | Reports")
-        for language in ("pt-br", "en"):
-            with translation.override(language):
-                text = " ".join(
-                    [project.i18n("description"), *project.solution_list]
-                    + [item["detail"] for item in project.highlight_list]
-                )
-                # A Leitura Rápida entrega o arquivo à IA e só o login é React
-                for outdated in (
-                    "2 mil",
-                    "2,000",
-                    "planilha bruta",
-                    "raw spreadsheet",
-                    "Painel em React",
-                    "React dashboard",
-                ):
-                    assert outdated not in text
-                assert "3 mil" in text or "3,000" in text
-                assert "Master" in text
-                assert len(project.highlight_list) == 4
+    def test_only_apex_has_a_case_study(self):
+        slugs = [p.slug for p in Project.objects.all() if case_template(p)]
+        assert slugs == ["apex-reports"]
 
-    def test_apex_links_to_public_demo(self):
+    def test_apex_texts_do_not_point_to_the_closed_system(self):
         project = Project.objects.get(title="Apex Acelera | Reports")
-        assert project.live_url == "https://apexreports.davioliveira.tech/demo/"
-        assert project.live_is_demo
-        assert "demonstração pública" in project.context
+        text = " ".join(
+            str(getattr(project, field.name)) for field in project._meta.fields
+        ).lower()
+        for outdated in (
+            "apexreports",
+            "demonstração",
+            "demo",
+            "equipe",
+            "team",
+            "live in production",
+        ):
+            assert outdated not in text, outdated
+
+    def test_demo_links_are_recognised_by_the_address(self):
+        assert Project(live_url="https://exemplo.com/demo/").live_is_demo
         assert not Project(live_url="https://ibeize.com.br").live_is_demo
+        assert not Project().live_is_demo
 
     def test_ibeize_gallery_shows_the_live_store(self):
         project = Project.objects.get(live_url="https://ibeize.com.br")
@@ -210,6 +211,9 @@ class TestProjectHelpers:
 
     def test_every_project_has_a_bilingual_page(self):
         for project in Project.objects.all():
+            # O texto do estudo de caso fica no template dele, não na ficha
+            if case_template(project):
+                continue
             fields = ["context", "skills"]
             if project.category == Project.Category.ESTUDO:
                 fields.append("studies")
@@ -615,6 +619,7 @@ class TestExperienceHelpers:
     def test_apex_shorter_solution_is_reversible(self):
         migration = import_module("apps.core.migrations.0046_apex_shorter_solution")
         editor = SimpleNamespace(connection=connection)
+        case_study.restore_page(apps, editor)
         project = Project.objects.get(title=migration.TITLE)
         assert len(project.solution_list) == 5
         with translation.override("en"):
@@ -673,6 +678,31 @@ class TestExperienceHelpers:
         project.refresh_from_db()
         assert project.live_url == migration.DEMO_URL
         assert len(project.gallery_list) == 4
+
+    def test_apex_case_study_is_reversible(self):
+        editor = SimpleNamespace(connection=connection)
+        project = Project.objects.get(slug=case_study.SLUG)
+        applied = {field: getattr(project, field) for field in case_study.NEW}
+        assert applied == case_study.NEW
+
+        case_study.restore_page(apps, editor)
+        project.refresh_from_db()
+        assert project.live_url == "https://apexreports.davioliveira.tech/demo/"
+        assert (
+            project.description
+            == positioning.PROJECTS["apex-reports"]["new"]["description"]
+        )
+        assert (project.status, project.status_en) == ("", "")
+        assert len(project.gallery_list) == 5
+        assert len(project.solution_list) == 5
+        assert len(project.highlight_list) == 4
+        assert len(project.flow_list) == 4
+        assert project.code_note.startswith("Código privado: é uma ferramenta")
+        assert project.context and project.problem and project.skills
+
+        case_study.apply_case_study(apps, editor)
+        project.refresh_from_db()
+        assert {field: getattr(project, field) for field in case_study.NEW} == applied
 
     def test_current_role_period_is_open_and_remote(self):
         experience = Experience.objects.get(company="Apex Acelera")
@@ -805,6 +835,8 @@ class TestDataAndAiPositioning:
 
     def test_positioning_is_reversible(self):
         editor = SimpleNamespace(connection=connection)
+        # A 0053 reescreveu o card do Apex Reports depois da 0050
+        case_study.restore_page(apps, editor)
         applied = self._snapshot()
 
         positioning.restore_content(apps, editor)

@@ -140,7 +140,7 @@ class Project(TranslatableMixin, models.Model):
         _("Galeria"),
         blank=True,
         help_text="Telas da página do projeto, uma por linha: caminho em static/ | "
-        "legenda. Ex.: images/projects/apex-reports-login.webp | Tela de login. "
+        "legenda. Ex.: images/projects/atalho-prancheta-inicio.webp | Página inicial. "
         "Ideal 2:1 (1440x720). Vazio: a página mostra só a capa.",
     )
     gallery_en = models.TextField(
@@ -158,7 +158,17 @@ class Project(TranslatableMixin, models.Model):
     code_note_en = models.CharField(
         _("Nota sobre o código (EN)"), max_length=255, blank=True
     )
-    # Blocos da página do projeto, nunca do card. Bloco vazio não aparece.
+    status = models.CharField(
+        _("Situação"),
+        max_length=60,
+        blank=True,
+        help_text="Selo no topo da página do projeto. Ex.: Projeto concluído. "
+        "Vazio: sem selo.",
+    )
+    status_en = models.CharField(_("Situação (EN)"), max_length=60, blank=True)
+    # Blocos da página do projeto, nunca do card. Bloco vazio não aparece. Um
+    # projeto com estudo de caso (templates/core/cases/<endereço>.html) mostra o
+    # estudo no lugar da galeria e destes blocos.
     context = models.TextField(
         _("Contexto"),
         blank=True,
@@ -275,6 +285,10 @@ class Project(TranslatableMixin, models.Model):
     @property
     def code_note_i18n(self):
         return self.i18n("code_note").strip()
+
+    @property
+    def status_i18n(self):
+        return self.i18n("status").strip()
 
     @property
     def flow_list(self):

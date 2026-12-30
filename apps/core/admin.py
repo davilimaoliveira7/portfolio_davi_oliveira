@@ -57,7 +57,9 @@ class ProjectAdmin(admin.ModelAdmin):
             "Página do projeto",
             {
                 "description": "Blocos vazios não são mostrados. Em Estudos, use "
-                "“Estudos em destaque” no lugar de Problema e Solução.",
+                "“Estudos em destaque” no lugar de Problema e Solução. Projeto "
+                "com estudo de caso (templates/core/cases/) mostra o estudo no "
+                "lugar da galeria e destes blocos.",
                 "fields": (
                     ("context", "context_en"),
                     ("problem", "problem_en"),
@@ -76,6 +78,7 @@ class ProjectAdmin(admin.ModelAdmin):
                     "github_url",
                     "live_url",
                     ("code_note", "code_note_en"),
+                    ("status", "status_en"),
                     "order",
                 )
             },

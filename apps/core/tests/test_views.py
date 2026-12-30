@@ -5,6 +5,7 @@ from email.header import decode_header, make_header
 from smtplib import SMTPException
 from unittest.mock import patch
 
+from django.contrib.staticfiles import finders
 from django.test import Client
 from django.urls import reverse
 from django.utils.translation import override
@@ -223,17 +224,17 @@ class TestCurriculoPage:
         names = re.findall(r"[A-Za-z]+", re.sub(r"<[^>]*>", " ", tech.split(">", 1)[1]))
         assert names == ["Python", "SQL", "PostgreSQL", "Airflow", "Go"]
 
-    def test_private_apex_repo_is_not_linked(self, client: Client):
+    def test_closed_apex_card_has_no_links(self, client: Client):
         project = Project.objects.get(slug="apex-reports")
         html = client.get(reverse("core:curriculo")).content.decode()
         card = project_card(html, project)
         assert "github.com/davilimaoliveira7/apex-reports" not in html
-        # Sem repositório, o único botão é o da demonstração pública
-        links = card.split('class="project-links"', 1)[1]
-        assert links.count("<a href=") == 1
-        assert 'href="https://apexreports.davioliveira.tech/demo/"' in links
-        assert "Ver demonstração" in links
-        assert "Código" not in links
+        # Repositório privado e sistema fora do ar: nenhum botão, nem vazio
+        assert "apexreports.davioliveira.tech" not in html
+        assert "project-links" not in card
+        assert "Ver demonstração" not in card
+        assert "usado em produção" not in card
+        assert "Em produção até dez/2026, com 3 mil+ testes." in card
 
     def test_card_without_links_shows_no_buttons(self, client: Client):
         project = Project.objects.get(slug="apex-reports")
@@ -241,10 +242,16 @@ class TestCurriculoPage:
         html = client.get(reverse("core:curriculo")).content.decode()
         assert "project-links" not in project_card(html, project)
 
-    def test_demo_link_is_labelled_in_english(self, client: Client):
+    def test_demo_link_is_labelled_in_both_languages(self, client: Client):
+        project = Project.objects.get(slug="atalho-prancheta")
+        Project.objects.filter(pk=project.pk).update(
+            live_url="https://exemplo.com/demo/"
+        )
+        html = client.get(reverse("core:curriculo")).content.decode()
+        assert "Ver demonstração" in project_card(html, project)
         with override("en"):
             html = client.get(reverse("core:curriculo")).content.decode()
-        assert "View demo" in html
+        assert "View demo" in project_card(html, project)
 
     def test_projects_are_split_into_solutions_and_studies(self, client: Client):
         response = client.get(reverse("core:curriculo"))
@@ -553,50 +560,30 @@ class TestProjectPage:
         form = html.split('id="langForm"', 1)[1].split("</form>", 1)[0]
         assert 'value="/en/projetos/atalho-prancheta/"' in form
 
-    def test_apex_explains_the_private_code(self, client: Client):
-        html = project_page(client, "apex-reports")
-        hero = html.split('class="project-hero"', 1)[1].split("</header>", 1)[0]
-        assert 'href="https://apexreports.davioliveira.tech/demo/"' in hero
-        assert "Código privado" in hero and "fictícios" in hero
-        assert "Ver código no GitHub" not in html
-        assert "github.com/davilimaoliveira7/apex-reports" not in html
-
-    def test_apex_shows_flow_and_technical_decisions(self, client: Client):
-        html = project_page(client, "apex-reports")
-        flow = html.split('<ol class="project-flow">', 1)[1].split("</ol>", 1)[0]
-        assert flow.count("<li>") == 4
-        assert "Cálculo em Python" in flow and "Relatório em PDF" in flow
-        for title in (
-            "Precisão decimal",
-            "Conciliação com a Meta",
-            "IA conferida pelo código",
-            "Acesso e custo sob controle",
-        ):
-            assert f"<dt>{title}</dt>" in html
-
-    def test_apex_gallery_works_without_js(self, client: Client):
-        html = project_page(client, "apex-reports")
+    def test_gallery_works_without_js(self, client: Client):
+        html = project_page(client, "atalho-prancheta")
         assert html.count("data-gallery-thumb") == 5
         assert html.count('aria-current="true"') == 1
-        assert "Tela 5 de 5: Login da equipe" in html
+        assert "Tela 5 de 5: Página inicial" in html
         # A miniatura é um link para a imagem; o JS só troca a tela grande
         thumb = html.split('class="gallery-thumb"', 1)[1].split(">", 1)[0]
-        assert 'href="/static/images/projects/apex-reports-painel.webp"' in thumb
+        assert 'href="/static/images/projects/atalho-prancheta-painel.webp"' in thumb
 
     def test_gallery_image_enlarges_on_the_page(self, client: Client):
-        html = project_page(client, "apex-reports")
+        html = project_page(client, "atalho-prancheta")
         dialog = html.split("data-lightbox ", 1)[1].split("</dialog>", 1)[0]
         assert dialog.count("data-lightbox-step") == 2
         assert "1 / 5" in dialog
         assert 'aria-label="Fechar"' in dialog
         assert 'aria-label="Ampliar imagem"' in html
-        english = project_page(client, "apex-reports", "en")
+        english = project_page(client, "atalho-prancheta", "en")
         assert 'aria-label="Enlarge image"' in english
         # Uma tela só: amplia, mas sem setas
-        Project.objects.filter(slug="apex-reports").update(
-            gallery="images/projects/apex-reports-login.webp | Login"
+        Project.objects.filter(slug="atalho-prancheta").update(
+            gallery="images/projects/atalho-prancheta-inicio.webp | Início",
+            gallery_en="",
         )
-        html = project_page(client, "apex-reports")
+        html = project_page(client, "atalho-prancheta")
         assert "data-lightbox " in html and "data-lightbox-step" not in html
 
     def test_webp_is_served_as_an_image(self):
@@ -648,11 +635,269 @@ class TestProjectPage:
         assert "project-next" not in project_page(client, "apex-reports")
 
     def test_admin_content_is_escaped(self, client: Client):
-        Project.objects.filter(slug="apex-reports").update(
-            flow="<script>x</script> | <b>y</b>", code_note="<i>z</i>"
+        Project.objects.filter(slug="atalho-prancheta").update(
+            flow="<script>x</script> | <b>y</b>",
+            code_note="<i>z</i>",
+            status="<u>w</u>",
         )
+        html = project_page(client, "atalho-prancheta")
+        assert '<ol class="project-flow">' in html and "project-status" in html
+        for raw in ("<script>x", "<b>y", "<i>z", "<u>w"):
+            assert raw not in html
+
+    def test_status_badge_only_shows_when_filled(self, client: Client):
+        assert "project-status" not in project_page(client, "atalho-prancheta")
+        hero = project_page(client, "apex-reports").split("</header>", 2)[1]
+        assert '<span class="current-label project-status">Projeto concluído' in hero
+
+
+def article(html):
+    # O estudo de caso tem <article> por análise: vale o último fechamento
+    return html.split('<article class="project-page"', 1)[1].rsplit("</article>", 1)[0]
+
+
+@pytest.mark.django_db
+class TestApexCaseStudy:
+    """Apex Reports saiu do ar em 29/12/2026: a página é um estudo de caso."""
+
+    IMAGES = "/static/images/projects/apex-reports-"
+    SECTIONS = {
+        "pt-br": [
+            "Resumo",
+            "Problema",
+            "Solução",
+            "As cinco análises",
+            "Relatórios em PDF",
+            "IA nos relatórios em PDF",
+            "Arquitetura",
+            "Infraestrutura",
+            "Gestão",
+            "Decisões técnicas e aprendizados",
+        ],
+        "en": [
+            "Summary",
+            "Problem",
+            "Solution",
+            "The five analyses",
+            "PDF reports",
+            "AI in the PDF reports",
+            "Architecture",
+            "Infrastructure",
+            "Administration",
+            "Technical decisions and lessons",
+        ],
+    }
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_sections_come_in_order(self, client: Client, language):
+        html = article(project_page(client, "apex-reports", language))
+        assert re.findall(r'<h2 class="eyebrow">([^<]+)</h2>', html) == (
+            self.SECTIONS[language]
+        )
+        # O estudo ocupa o lugar da galeria e da ficha genérica
+        assert "data-gallery" not in html and "sheet-list" not in html
+
+    def test_hero_tells_the_project_is_over(self, client: Client):
         html = project_page(client, "apex-reports")
-        assert "<script>x" not in html and "<b>y" not in html and "<i>z" not in html
+        hero = html.split('class="project-hero"', 1)[1].split("</header>", 1)[0]
+        assert "Projeto concluído" in hero
+        assert "O código é privado." in hero
+        # Nada que sugira uso pela agência inteira
+        assert "ferramenta interna" not in html
+        # Sem site nem repositório públicos: nenhum botão no topo
+        assert "hero-actions" not in hero and '<a class="button' not in hero
+        assert "Ver código no GitHub" not in html
+        assert "github.com/davilimaoliveira7/apex-reports" not in html
+        english = project_page(client, "apex-reports", "en")
+        assert "Completed project" in english
+        assert "The source code is private." in english
+        assert "internal tool" not in english
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_page_has_no_link_to_the_closed_system(self, client: Client, language):
+        html = project_page(client, "apex-reports", language)
+        assert "apexreports" not in html
+        assert "Ver demonstração" not in html and "View demo" not in html
+        # Os únicos links para fora do site são os do rodapé
+        outside = set(re.findall(r'href="(https?://[^"]+)"', article(html)))
+        assert outside == set()
+
+    def test_summary_states_role_period_and_status(self, client: Client):
+        html = article(project_page(client, "apex-reports"))
+        facts = html.split('<dl class="case-facts">', 1)[1].split("</dl>", 1)[0]
+        assert re.findall(r"<dt>([^<]+)</dt>", facts) == [
+            "O que é",
+            "Para quem",
+            "Meu papel",
+            "Período",
+            "Situação",
+            "Tecnologias",
+        ]
+        assert "Responsável pelo projeto inteiro" in facts
+        assert "Julho a dezembro de 2026." in facts
+        assert "saiu do ar em 29/12/2026" in facts
+        assert facts.count("<li>") == 13
+        # A data de saída do ar aparece uma vez só, aqui
+        assert html.count("29/12/2026") == 1
+        english = article(project_page(client, "apex-reports", "en"))
+        assert "July to December 2026." in english
+        assert english.count("December 29, 2026") == 1
+
+    @pytest.mark.parametrize(
+        "language,words",
+        [
+            ("pt-br", ("equipe", "time ", "sozinho", "gestores usavam", "usuários")),
+            ("en", ("team", "alone", "managers used", "users")),
+        ],
+    )
+    def test_text_does_not_claim_a_team_used_it(self, client, language, words):
+        text = re.sub(
+            r"<[^>]+>", " ", article(project_page(client, "apex-reports", language))
+        )
+        for word in words:
+            assert word not in text.lower(), word
+
+    def test_five_analyses_each_ask_a_question(self, client: Client):
+        html = article(project_page(client, "apex-reports"))
+        block = html.split('<div class="case-analyses">', 1)[1].split("</section>", 1)[
+            0
+        ]
+        assert re.findall(r"<h3>([^<]+)</h3>", block) == [
+            "Geral",
+            "Desempenho",
+            "Verba",
+            "Rastreamento",
+            "Leitura Rápida",
+        ]
+        questions = re.findall(r'<p class="case-question">([^<]+)</p>', block)
+        assert len(questions) == 5 and all(q.endswith("?") for q in questions)
+        assert block.count("data-zoom") == 5
+        # Regra que não pôde ser confirmada: fora do texto
+        assert "importação" not in block
+
+    def test_ai_and_pdf_copy_match_the_system(self, client: Client):
+        html = article(project_page(client, "apex-reports"))
+        # A Leitura Rápida gera texto: só quatro análises geram PDF
+        assert "Quatro análises geram PDF" in html
+        assert "de 2 a 20 campanhas da mesma conta" in html
+        assert "Cada análise gera" not in html
+        ai = html.split("IA nos relatórios em PDF</h2>", 1)[1].split("</section>", 1)[0]
+        assert ai.count("<li>") == 4
+        assert "Texto recusado gera uma nova tentativa" in ai
+        assert "o relatório mantém o texto que já tinha" in ai
+        assert "A Leitura Rápida é diferente" in ai
+        assert "<dt>Nos relatórios, o número sai do código, nunca da IA</dt>" in html
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_every_image_is_described_sized_and_lazy(self, client, language):
+        html = article(project_page(client, "apex-reports", language))
+        figures = re.findall(r'<figure class="case-shot">(.*?)</figure>', html, re.S)
+        names = [re.search(r"apex-reports-([\w-]+)\.webp", f)[1] for f in figures]
+        assert names == [
+            "analise-geral",
+            "analise-desempenho",
+            "analise-verba",
+            "analise-rastreamento",
+            "leitura-rapida",
+            "pdf-geral",
+            "pdf-desempenho",
+            "pdf-verba",
+            "pdf-rastreamento",
+            "pdf-cobranca",
+            "painel-gestores",
+            "creditos-de-ia",
+        ]
+        for figure in figures:
+            image = re.search(r"<img [^>]+>", figure)[0]
+            alt = re.search(r'alt="([^"]*)"', image)[1]
+            caption = re.search(r"<figcaption[^>]*>([^<]*)</figcaption>", figure)[1]
+            assert len(alt) > 40 and caption.strip(), image
+            assert 'loading="lazy"' in image
+            assert re.search(r'width="\d+" height="\d+"', image), image
+            # O link abre a imagem sem JS e amplia na página com JS
+            link = re.search(r"<a [^>]+>", figure)[0]
+            assert "data-zoom" in link and "data-width" in link
+            src = re.search(r'href="/static/([^"]+)"', link)[1]
+            assert finders.find(src), src
+        # Uma só imagem ampliada para a página, com setas
+        dialog = html.split("data-zoom-lightbox", 1)[1].split("</dialog>", 1)[0]
+        assert dialog.count("data-lightbox-step") == 2
+        # A tela inicial saiu: repetia a capa do vídeo
+        assert len(figures) == 12 and "apex-reports-inicio" not in html
+
+    def test_management_copy_describes_what_the_system_allowed(self, client):
+        html = article(project_page(client, "apex-reports"))
+        assert "o Gestor podia usar as análises com o próprio saldo" in html
+        assert "o Gestor usava" not in html
+        english = article(project_page(client, "apex-reports", "en"))
+        assert "a Manager could run the analyses using their own balance" in english
+        assert "the report keeps the text it already had" in english
+
+    def test_captions_are_translated(self, client: Client):
+        english = article(project_page(client, "apex-reports", "en"))
+        assert "Overview: figures read from the spreadsheet" in english
+        assert "Análise Geral" not in english and "Resumo" not in english
+        assert "Budget (excerpt)" in english
+
+    def test_budget_pdf_is_cropped_above_the_technical_note(self):
+        from PIL import Image
+
+        with Image.open(
+            finders.find("images/projects/apex-reports-pdf-verba.webp")
+        ) as image:
+            assert image.size == (910, 774)
+
+    def test_video_is_light_silent_and_pausable(self, client: Client):
+        html = article(project_page(client, "apex-reports"))
+        video = re.search(r"<video [^>]+>", html)[0]
+        # Sem autoplay no HTML: quem decide é o main.js, que respeita
+        # prefers-reduced-motion; sem JS ficam os controles do navegador
+        assert "autoplay" not in video
+        for attribute in ("muted", "loop", "playsinline", "controls"):
+            assert f" {attribute}" in video
+        assert 'preload="none"' in video and "aria-label=" in video
+        assert 'width="1000" height="626"' in video
+        assert f'poster="{self.IMAGES}demo-capa.webp"' in video
+        sources = re.findall(r'<source src="/static/([^"]+)" type="([^"]+)">', html)
+        assert [kind for _, kind in sources] == ["video/webm", "video/mp4"]
+        for src, _ in sources:
+            file = finders.find(src)
+            assert file and 0 < len(open(file, "rb").read()) < 1_000_000, src
+        assert ".gif" not in html
+        assert "data-video-toggle" in html and 'data-pause="Pausar vídeo"' in html
+
+    @pytest.mark.parametrize(
+        "language,notice",
+        [("pt-br", "loja e números fictícios"), ("en", "fictional store")],
+    )
+    def test_fictional_data_notice_appears_once(self, client, language, notice):
+        html = article(project_page(client, "apex-reports", language))
+        assert html.count(notice) == 1
+        assert html.count('class="case-notice"') == 1
+
+    def test_architecture_is_html_not_an_image(self, client: Client):
+        html = article(project_page(client, "apex-reports"))
+        diagram = html.split('<ol class="arch"', 1)[1].split("</ol>", 1)[0]
+        assert "<img" not in diagram
+        assert re.findall(r'<span class="arch-node">([^<]+)</span>', diagram) == [
+            "Gestor",
+            "Nginx",
+            "Gunicorn e Django",
+            "Leitura do arquivo e cálculo",
+            "Ficha de dados",
+            "OpenAI",
+            "Conferência",
+            "Revisão",
+            "PDF",
+        ]
+        assert "PostgreSQL" in diagram and "opcional" in diagram
+        aside = html.split('class="arch-aside"', 1)[1].split("</p>", 1)[0]
+        assert "Timer do systemd" in aside and "Custo oficial da OpenAI" in aside
+
+    def test_other_projects_keep_the_gallery_and_sheet(self, client: Client):
+        html = project_page(client, "atalho-prancheta")
+        assert "data-gallery" in html and "project-sheet" in html
+        assert "case-video" not in html and "data-zoom-lightbox" not in html
 
 
 @pytest.mark.django_db

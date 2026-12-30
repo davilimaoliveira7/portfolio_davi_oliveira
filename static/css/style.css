@@ -604,7 +604,8 @@ html:not([data-theme="dark"]) .icon-moon {
 }
 
 .gallery-main,
-.project-figure {
+.project-figure,
+.case-video-frame {
     view-transition-name: project-cover;
 }
 
@@ -1548,6 +1549,334 @@ img.swap-old {
     color: var(--accent);
 }
 
+/* Selo de situação ao lado da categoria (ex.: "Projeto concluído") */
+.project-status {
+    margin-left: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Estudo de caso (templates/core/cases/): vídeo de abertura, ficha de resumo,
+   figuras que ampliam e diagrama. Ocupa o lugar da galeria e usa a mesma ficha
+   (.project-sheet), com o conteúdo de cada bloco dentro de um só elemento. */
+.case-video {
+    max-width: 1000px;
+    margin: 48px 0 0;
+}
+
+/* O vídeo tem 1000px: maior que isso, perderia nitidez */
+.case-video-frame {
+    position: relative;
+    aspect-ratio: 1000 / 626;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.case-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px 8px 10px;
+    font-size: 13px;
+    font-weight: 550;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.video-toggle[hidden] {
+    display: none;
+}
+
+.video-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.video-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.video-toggle .icon-pause,
+.case-video.is-playing .icon-play {
+    display: none;
+}
+
+.case-video.is-playing .icon-pause {
+    display: block;
+}
+
+/* Aviso único da página: os dados das telas são fictícios */
+.case-notice {
+    display: flex;
+    align-items: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.case-notice .short-line {
+    flex: none;
+}
+
+.case-body {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.case-body > p {
+    max-width: 760px;
+    line-height: 1.8;
+}
+
+/* Resumo: rótulo e valor, uma linha por fato */
+.case-facts {
+    margin: 0;
+    min-width: 0;
+}
+
+.case-facts > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 4px 24px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+}
+
+.case-facts > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.case-facts > div:last-child {
+    padding-bottom: 0;
+}
+
+.case-facts dt {
+    font: 650 15px/1.65 var(--display);
+    letter-spacing: -0.02em;
+}
+
+.case-facts dd {
+    max-width: 680px;
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Figura: a miniatura mostra o topo da tela; o clique amplia (main.js) */
+.case-shot {
+    min-width: 0;
+}
+
+.case-shot a {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 0.2s;
+}
+
+.case-shot a:hover {
+    border-color: var(--accent);
+}
+
+.case-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.case-shot figcaption {
+    padding-top: 10px;
+}
+
+/* As cinco análises: pergunta à esquerda, tela à direita */
+.case-analyses {
+    min-width: 0;
+    counter-reset: analysis;
+}
+
+.case-analysis {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 20px 34px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    counter-increment: analysis;
+}
+
+.case-analysis:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.case-analysis:last-child {
+    padding-bottom: 0;
+}
+
+.case-analysis h3 {
+    font-size: 24px;
+    letter-spacing: -0.035em;
+}
+
+.case-analysis h3::before {
+    content: counter(analysis, decimal-leading-zero);
+    display: block;
+    margin-bottom: 10px;
+    font: 12px/1 var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--accent);
+}
+
+.case-question {
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.case-question + p {
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* Páginas de PDF: três na primeira linha e duas na segunda. A miniatura
+   mostra o topo de cada página; a ampliada rola até o fim. */
+.case-pdfs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px 20px;
+}
+
+.case-pdfs li {
+    grid-column: span 2;
+    min-width: 0;
+}
+
+.case-pdfs li:nth-child(n + 4) {
+    grid-column: span 3;
+}
+
+.case-pdfs img {
+    aspect-ratio: 910 / 774;
+}
+
+.case-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+/* Arquitetura: nove etapas numeradas, três por linha. A seta liga as vizinhas;
+   no fim da linha, o traço desce até o começo da seguinte. */
+.arch {
+    --gap: 34px;
+    --row-gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--row-gap) var(--gap);
+    counter-reset: arch;
+}
+
+.arch li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    counter-increment: arch;
+}
+
+.arch li::before {
+    content: counter(arch, decimal-leading-zero);
+    font: 12px/1 var(--mono);
+    color: var(--accent);
+}
+
+.arch-node {
+    font: 650 16px/1.35 var(--display);
+    letter-spacing: -0.02em;
+}
+
+.arch-chip {
+    padding: 4px 8px;
+    font: 12px/1.3 var(--mono);
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+}
+
+.arch li:not(:nth-child(3n), :last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: -26px;
+    transform: translateY(-50%);
+    line-height: 1;
+    color: var(--accent);
+}
+
+/* Do meio da última coluna ao meio da primeira, com a ponta da seta embaixo */
+.arch li:nth-child(3n):not(:last-child)::after {
+    --line: var(--accent);
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 50%;
+    width: calc(200% + 2 * var(--gap) + 5px);
+    height: calc(var(--row-gap) + 1px);
+    background:
+        linear-gradient(var(--line), var(--line)) right top / 1px 50% no-repeat,
+        linear-gradient(var(--line), var(--line)) left 5px top 50% / calc(100% - 5px) 1px no-repeat,
+        linear-gradient(var(--line), var(--line)) left 5px bottom / 1px 50% no-repeat,
+        linear-gradient(to bottom left, var(--line) 50%, transparent 50%) left 0 bottom / 5.5px 6px no-repeat,
+        linear-gradient(to bottom right, var(--line) 50%, transparent 50%) left 5.5px bottom / 5.5px 6px no-repeat;
+    pointer-events: none;
+}
+
+.arch-aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.arch-arrow {
+    line-height: 1;
+    color: var(--accent);
+}
+
 /* Habilidades */
 .skills-grid {
     display: grid;
@@ -2060,9 +2389,25 @@ dialog::backdrop {
     color: var(--muted);
 }
 
+/* Estudo de caso: cada figura tem o seu tamanho (o main.js informa largura e
+   proporção). A tela larga cabe inteira; página de PDF e tela alta rolam. */
+.lightbox.zoom {
+    width: min(var(--zoom-width, 1440px), calc(100% - 32px), calc((100vh - 96px) * var(--zoom-ratio, 1.6)));
+}
+
+.lightbox.zoom.is-tall {
+    width: min(var(--zoom-width, 910px), calc(100% - 32px));
+}
+
+.lightbox.zoom .lightbox-view {
+    max-height: calc(100vh - 96px);
+}
+
 /* Celular em pé: a tela inteira caberia minúscula, então ela cresce e desliza */
 @media (max-width: 767px) and (orientation: portrait) {
-    .lightbox {
+    .lightbox,
+    .lightbox.zoom,
+    .lightbox.zoom.is-tall {
         width: calc(100% - 16px);
     }
 
@@ -2070,6 +2415,12 @@ dialog::backdrop {
         width: auto;
         max-width: none;
         height: min(56vh, 720px);
+    }
+
+    /* Página de PDF: larga o bastante para ler, deslizando nos dois sentidos */
+    .lightbox.zoom.is-tall .lightbox-view img {
+        width: 640px;
+        height: auto;
     }
 }
 
@@ -2684,8 +3035,57 @@ dialog::backdrop {
 
     .project-gallery,
     .project-figure,
+    .case-video,
     .project-sheet {
         margin-top: 36px;
+    }
+
+    .video-toggle {
+        right: 8px;
+        bottom: 8px;
+    }
+
+    .case-notice {
+        align-items: flex-start;
+    }
+
+    .case-notice .short-line {
+        margin-top: 11px;
+    }
+
+    .case-facts > div,
+    .case-analysis,
+    .case-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-pdfs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-pdfs li,
+    .case-pdfs li:nth-child(n + 4) {
+        grid-column: auto;
+    }
+
+    /* Etapas empilhadas: todas as setas apontam para baixo */
+    .arch {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arch li:not(:nth-child(3n), :last-child)::after,
+    .arch li:nth-child(3n):not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: auto;
+        bottom: -24px;
+        left: 18px;
+        width: auto;
+        height: auto;
+        background: none;
+        transform: none;
+        line-height: 1;
+        color: var(--accent);
     }
 
     /* Cinco miniaturas cabem em uma linha a partir de 360px */
@@ -2924,6 +3324,7 @@ dialog::backdrop {
     .skip-link,
     .project-image,
     .gallery-thumbs,
+    .video-toggle,
     .project-back,
     .project-foot,
     .portrait,

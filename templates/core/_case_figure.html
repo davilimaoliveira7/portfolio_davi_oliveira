@@ -1,0 +1,8 @@
+{% load static i18n %}
+{# Imagem de um estudo de caso. Parâmetros: src (em static/), alt, caption, width e height. Sem JS o link abre a imagem; com JS ela amplia na página (main.js, data-zoom). #}
+<figure class="case-shot">
+    <a href="{% static src %}" target="_blank" rel="noopener" data-zoom data-caption="{{ caption }}" data-width="{{ width }}" data-height="{{ height }}" aria-label="{% trans 'Ampliar imagem' %}: {{ alt }}">
+        <img src="{% static src %}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" alt="{{ alt }}">
+    </a>
+    <figcaption class="gallery-caption">{{ caption }}</figcaption>
+</figure>

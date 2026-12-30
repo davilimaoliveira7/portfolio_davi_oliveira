@@ -13,7 +13,7 @@
 <article class="project-page" aria-labelledby="project-title">
     <header class="project-hero">
         <a class="project-back" href="{% url 'core:curriculo' %}#projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>{% trans "Projetos" %}</a>
-        <p class="eyebrow">{{ project.get_category_display }}</p>
+        <p class="eyebrow">{{ project.get_category_display }}{% if project.status_i18n %} <span class="current-label project-status">{{ project.status_i18n }}</span>{% endif %}</p>
         <h1 id="project-title">{{ project.title_i18n|accent }}</h1>
         <p class="hero-lead">{{ project.description_i18n }}</p>
         {% if project.tag_list %}
@@ -34,6 +34,10 @@
         {% endif %}
     </header>
 
+    {% if case_template %}
+    {# Estudo de caso: template próprio no lugar da galeria e da ficha (views.case_template) #}
+    {% include case_template %}
+    {% else %}
     {% if project.gallery_list %}
     {% include "core/_project_gallery.html" %}
     {% else %}
@@ -100,6 +104,7 @@
         </section>
         {% endif %}
     </div>
+    {% endif %}
 
     <footer class="project-foot">
         {% if next_project %}
