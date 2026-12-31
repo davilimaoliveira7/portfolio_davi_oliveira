@@ -402,7 +402,7 @@ class TestExperienceHelpers:
 
     def test_experiences_follow_resume_order(self):
         assert list(Experience.objects.values_list("company", "role")) == [
-            ("Apex Acelera", "Gestor de Dados e Tráfego Pago"),
+            ("Apex Acelera", "Gestor de Tráfego Pago"),
             ("iBeize", "Analista de E-commerce"),
             ("Hiper Morada Nova", "Assistente Administrativo"),
             ("Hiper Morada Nova", "Jovem Aprendiz"),
@@ -535,14 +535,35 @@ class TestExperienceHelpers:
 
     def test_current_role_matches_resume(self):
         experience = Experience.objects.get(company="Apex Acelera")
-        assert experience.role == "Gestor de Dados e Tráfego Pago"
+        assert experience.role == "Gestor de Tráfego Pago"
         with translation.override("en"):
-            assert experience.role_i18n == "Data and Paid Traffic Manager"
+            assert experience.role_i18n == "Paid Traffic Manager"
+
+    def test_apex_paid_traffic_role_is_reversible(self):
+        migration = import_module("apps.core.migrations.0055_apex_paid_traffic_role")
+        editor = SimpleNamespace(connection=connection)
+
+        migration.revert_role(apps, editor)
+        experience = Experience.objects.get(company="Apex Acelera")
+        assert (experience.role, experience.role_en) == (
+            migration.OLD_ROLE,
+            migration.OLD_ROLE_EN,
+        )
+
+        migration.apply_role(apps, editor)
+        experience.refresh_from_db()
+        assert (experience.role, experience.role_en) == (
+            migration.NEW_ROLE,
+            migration.NEW_ROLE_EN,
+        )
 
     def test_apex_role_update_is_reversible(self):
         migration = import_module("apps.core.migrations.0033_apex_role_matches_resume")
+        paid_traffic = import_module("apps.core.migrations.0055_apex_paid_traffic_role")
         editor = SimpleNamespace(connection=connection)
 
+        # A 0055 trocou o cargo de novo: volta ao estado deixado pela 0033
+        paid_traffic.revert_role(apps, editor)
         migration.revert_role(apps, editor)
         experience = Experience.objects.get(company="Apex Acelera")
         assert (experience.role, experience.role_en) == (
