@@ -1,0 +1,177 @@
+{% load static i18n %}
+{# Estudo de caso do Apex Studio, motor de edição de vídeo para anúncios. Entra na página do projeto no lugar da galeria e da ficha (views.case_template). O texto em inglês fica em locale/en/LC_MESSAGES/django.po. Os vídeos são uma animação com uma cafeteria fictícia: não há material de cliente. #}
+{% with img="images/projects/apex-studio-" %}
+
+{# O vídeo é vertical: fica ao lado do Resumo no computador e acima dele no celular. Sem JS ele fica com os controles do navegador; com JS, toca sozinho só sem "reduzir animações" (main.js) #}
+<div class="case-open">
+    <figure class="case-video is-vertical" data-video>
+        <div class="case-video-frame">
+            <video muted loop playsinline controls preload="none" width="720" height="1280" poster="{% static 'images/projects/apex-studio-demo-capa.webp' %}" aria-label="{% trans 'Vídeo sem som, com uma cafeteria fictícia: a legenda entra palavra por palavra, a cena troca, as peças entram, as camadas se separam e o anúncio termina com o botão de WhatsApp.' %}">
+                <source src="{% static 'images/projects/apex-studio-demo.webm' %}" type="video/webm">
+                <source src="{% static 'images/projects/apex-studio-demo.mp4' %}" type="video/mp4">
+                <a href="{% static 'images/projects/apex-studio-demo.mp4' %}">{% trans "Abrir o vídeo" %}</a>
+            </video>
+            <button type="button" class="video-toggle" data-video-toggle data-play="{% trans 'Reproduzir vídeo' %}" data-pause="{% trans 'Pausar vídeo' %}" hidden>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.5v13H7zm6.5 0H17v13h-3.5z"/></svg>
+                <span>{% trans "Reproduzir vídeo" %}</span>
+            </button>
+        </div>
+        <figcaption class="gallery-bar"><span class="gallery-caption">{% trans "Vídeo demonstrativo dos recursos, em 21 segundos. A cafeteria é fictícia." %}</span></figcaption>
+    </figure>
+
+    {# Coluna ao lado do vídeo: Resumo e Finalidade. No celular, as duas vêm abaixo dele, nesta ordem #}
+    <div class="case-side">
+    <section class="case-summary">
+        <h2 class="eyebrow">{% trans "Resumo" %}</h2>
+        <dl class="case-facts">
+            <div><dt>{% trans "O que é" %}</dt><dd>{% trans "Motor de edição, usado pelo terminal, que transforma o vídeo gravado em anúncio pronto para o Meta Ads, a plataforma de anúncios do Facebook e do Instagram." %}</dd></div>
+            <div><dt>{% trans "Para quem" %}</dt><dd>{% trans "Feito para gestores de tráfego pago, que administram campanhas de anúncios. Usado na Apex Acelera." %}</dd></div>
+            <div><dt>{% trans "Meu papel" %}</dt><dd>{% trans "Responsável pelo projeto inteiro, do produto ao código." %}</dd></div>
+            <div><dt>{% trans "Período" %}</dt><dd>{% trans "Novembro a dezembro de 2026." %}</dd></div>
+            <div><dt>{% trans "Situação" %}</dt><dd>{% trans "Concluído." %}</dd></div>
+            <div><dt>{% trans "Tecnologias" %}</dt><dd><ul class="sheet-skills"><li>Python</li><li>Claude Code</li><li>Codex</li><li>heditor</li><li>HyperFrames</li><li>FFmpeg</li><li>Whisper</li><li>pytest</li></ul></dd></div>
+        </dl>
+    </section>
+
+    <section class="case-purpose">
+        <h2 class="eyebrow">{% trans "Finalidade" %}</h2>
+        <p>{% trans "O Apex Studio existe para produzir anúncios em vídeo que levam a pessoa a chamar a loja no WhatsApp. Todo cliente recebe o mesmo padrão de entrega, e o trabalho repetitivo de cada vídeo deixa de ser refeito à mão." %}</p>
+    </section>
+    </div>
+</div>
+
+<div class="project-sheet">
+    <section>
+        <h2 class="eyebrow">{% trans "Problema" %}</h2>
+        <div class="case-body">
+            <p>{% trans "Cada anúncio era editado à mão. Cortar pausas, legendar, tratar a imagem e conferir o formato se repetia em todo vídeo. As informações de cada cliente ficavam espalhadas." %}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Solução" %}</h2>
+        <div class="case-body">
+            <p>{% trans "Cada cliente tem uma pasta, com cadastro, vídeos brutos e entregas." %}</p>
+            <ol class="project-flow">
+                <li><strong>{% trans "Descreve o pedido" %}</strong><span>{% trans "O gestor diz o que quer no vídeo." %}</span></li>
+                <li><strong>{% trans "O agente edita" %}</strong><span>{% trans "Corta, legenda e anima a partir do vídeo bruto." %}</span></li>
+                <li><strong>{% trans "Confere e entrega" %}</strong><span>{% trans "O arquivo só é entregue depois de passar pela conferência." %}</span></li>
+            </ol>
+            <p>{% trans "Uma alteração gera a próxima versão, sem apagar a anterior." %}</p>
+            {# Crédito: o que vem do heditor, projeto de terceiros, e o que foi construído por cima #}
+            <dl class="project-highlights case-two">
+                <div><dt>{% trans "Base: heditor" %}</dt><dd>{% blocktrans trimmed with open='<a class="case-link" href="https://github.com/pycodebr/heditor" target="_blank" rel="noopener">'|safe close='</a>'|safe %}O Apex Studio foi construído sobre o heditor ({{ open }}pycodebr/heditor{{ close }}), um projeto de código aberto da PycodeBR, com licença MIT. Do heditor vêm a skill de edição que os agentes seguem, o ambiente de transcrição e o render com HyperFrames.{% endblocktrans %}</dd></div>
+                <div><dt>{% trans "O que eu construí por cima" %}</dt><dd>{% trans "O comando apex e tudo o que ele faz: cadastro de clientes, montagem do pedido, corte assistido, correção de imagem, legendas e etiquetas, biblioteca de motion, masterização do áudio, conferência automática e os testes." %}</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Recursos visuais" %}</h2>
+        <ul class="case-clips">
+            {% trans "Legenda por palavra" as title %}
+            {% trans "A legenda acompanha a fala, palavra por palavra, e marca o termo em destaque." as text %}
+            {% trans "Clipe sem som: a frase “A legenda entra palavra por palavra e destaca o que importa” aparece aos poucos, com a última palavra em destaque." as label %}
+            {% include "core/_case_clip.html" with src=img|add:"legenda" %}
+            {% trans "Transição de cena" as title %}
+            {% trans "Entra só em cima de um corte de verdade, no máximo em dois ou três por vídeo." as text %}
+            {% trans "Clipe sem som: uma faixa cruza a tela e troca o fundo da cena, com a frase “Troca de cena no ritmo da fala”." as label %}
+            {% include "core/_case_clip.html" with src=img|add:"transicao" %}
+            {% trans "Entrada e saída" as title %}
+            {% trans "Cada peça entra na palavra que a nomeia e sai no tempo marcado, em três intensidades." as text %}
+            {% trans "Clipe sem som: duas etiquetas e um selo entram em volta de uma xícara de café e depois saem, com a frase “Cada peça entra, cumpre o papel e sai”." as label %}
+            {% include "core/_case_clip.html" with src=img|add:"entrada-saida" %}
+            {% trans "Motion em camadas" as title %}
+            {% trans "A filmagem fica em tela cheia, por baixo de tudo. Legenda, etiqueta e CTA (o botão de chamada) entram como camadas por cima." as text %}
+            {% trans "Clipe sem som: as camadas de vídeo, legenda, etiqueta e CTA aparecem separadas e depois se juntam num anúncio, com a frase “Camada por camada até virar anúncio”." as label %}
+            {% include "core/_case_clip.html" with src=img|add:"motion" %}
+        </ul>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Funcionalidades" %}</h2>
+        <div class="case-body">
+            <ol class="case-blocks">
+                <li><h3>{% trans "Entrada" %}</h3><p>{% trans "Lê o vídeo bruto e converte o HDR do iPhone para SDR, para a cor sair como o esperado. Aponta tomadas repetidas, erros e silêncios." %}</p></li>
+                <li><h3>{% trans "Transcrição" %}</h3><p>{% trans "Transcreve a fala com o tempo de cada palavra. O glossário do cliente corrige nomes, produtos e preços." %}</p></li>
+                <li><h3>{% trans "Corte" %}</h3><p>{% trans "Sugere os cortes pelas pausas, sempre entre palavras, e mede se a imagem salta em cada um. Também monta variações de gancho, a abertura do vídeo." %}</p></li>
+                <li><h3>{% trans "Imagem" %}</h3><p>{% trans "Propõe uma correção leve de brilho, contraste e cor, com limite. Reenquadra o vídeo com o rosto no centro." %}</p></li>
+                <li><h3>{% trans "Texto" %}</h3><p>{% trans "Legendas por palavra, etiquetas e CTA ficam fora do rosto e dentro da área segura. As etiquetas mostram só o que a pessoa fala." %}</p></li>
+                <li><h3>{% trans "Motion e som" %}</h3><p>{% trans "Sete modelos de animação, com as cores da marca do cliente. Limpeza de ruído, música e efeitos entram só quando o pedido pede." %}</p></li>
+                <li><h3>{% trans "Saídas" %}</h3><p>{% trans "Versão vertical e versão para o Feed, com até três variações de gancho e nome de arquivo padronizado." %}</p></li>
+                <li><h3>{% trans "Conferência" context "bloco do motor" %}</h3><p>{% trans "Confere o padrão do Meta, quadro preto, silêncio, texto fora da área segura e legenda diferente da fala. Se algo falha, o vídeo não é entregue." %}</p></li>
+            </ol>
+            {# Fora dos oito blocos do motor: mais espaço acima e a mesma linha dos blocos #}
+            <dl class="project-highlights case-two case-extras">
+                <div><dt>{% trans "Cadastro de clientes" %}</dt><dd>{% trans "Cada cliente tem cores da marca, tom de voz, restrições e glossário. O que cada entrega ensinou fica registrado e é lido antes da edição seguinte." %}</dd></div>
+                <div><dt>{% trans "Montagem do pedido (apex prompt)" %}</dt><dd>{% trans "Monta o texto do pedido a partir de um catálogo de estilos e recursos. Recusa item que ainda não existe e texto livre para a tela." %}</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Como funciona e infraestrutura" %}</h2>
+        <div class="case-body">
+            {# Diagrama em HTML: a lista já está na ordem do fluxo, para quem usa leitor de tela #}
+            <ol class="arch" aria-label="{% trans 'Caminho de um vídeo' %}">
+                <li><span class="arch-node">{% trans "Bruto" %}</span></li>
+                <li><span class="arch-node">{% trans "Pedido" %}</span><span class="arch-chip">apex prompt</span></li>
+                <li><span class="arch-node">{% trans "Agente" %}</span><span class="arch-chip">{% trans "Claude Code ou Codex" %}</span><span class="arch-chip">heditor</span></li>
+                <li><span class="arch-node">Render</span><span class="arch-chip">{% trans "FFmpeg e HyperFrames" %}</span></li>
+                <li><span class="arch-node">{% trans "Conferência" %}</span><span class="arch-chip">apex verificar</span></li>
+                <li><span class="arch-node">{% trans "Entrega" %}</span></li>
+            </ol>
+            <p class="arch-aside"><span class="arch-chip">{% trans "Entrega" %}</span><span class="arch-arrow" aria-hidden="true">→</span><span class="arch-chip">{% trans "Google Drive, envio manual" %}</span></p>
+            <p>{% trans "O caminho de um vídeo, do bruto à entrega." %}</p>
+            <dl class="project-highlights">
+                <div><dt>{% trans "Onde roda" %}</dt><dd>{% trans "No computador, em Ubuntu pelo WSL2. Sem servidor e sem banco de dados." %}</dd></div>
+                <div><dt>{% trans "Ambientes separados" %}</dt><dd>{% trans "O projeto e o heditor têm cada um o seu ambiente Python, para um não quebrar o outro. O projeto só lê o heditor, sem instalar nem alterar nada nele." %}</dd></div>
+                <div><dt>{% trans "Onde fica cada coisa" %}</dt><dd>{% trans "O código fica no Git. Vídeos e dados de clientes ficam fora dele. Os arquivos finais são guardados no Google Drive, com envio manual." %}</dd></div>
+                <div><dt>{% trans "Local e externo" %}</dt><dd>{% trans "A transcrição e o render rodam na máquina. O agente de IA usa o serviço do Claude ou da OpenAI." %}</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Tecnologias" %}</h2>
+        <dl class="case-facts">
+            <div><dt>{% trans "Núcleo e linha de comando" %}</dt><dd>{% trans "Python 3.12: o núcleo e o comando apex. Typer: os comandos do terminal. Pydantic: valida o arquivo de dados de cada vídeo." %}</dd></div>
+            <div><dt>{% trans "Agentes" %}</dt><dd>{% trans "Claude Code e Codex: editam a partir do pedido, seguindo as mesmas regras." %}</dd></div>
+            <div><dt>{% trans "Edição e render" %}</dt><dd>{% trans "heditor: a skill de edição que os agentes seguem. HyperFrames: renderiza as animações, escritas em HTML e GSAP. FFmpeg: cortes, conversões, áudio e legendas gravadas no vídeo." %}</dd></div>
+            <div><dt>{% trans "Transcrição" %}</dt><dd>{% trans "Whisper: fala em texto, com o tempo de cada palavra. RapidFuzz: compara a transcrição com o glossário do cliente." %}</dd></div>
+            <div><dt>{% trans "Detecção" %}</dt><dd>{% trans "OpenCV: acha os rostos. MediaPipe: acha as mãos e recorta a pessoa." %}</dd></div>
+            <div><dt>{% trans "Qualidade" %}</dt><dd>{% trans "pytest: 239 testes, com mídia sintética e nenhum arquivo de cliente. Conferência automática: todo arquivo final passa por ela antes da entrega." %}</dd></div>
+        </dl>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Padrão de entrega" %}</h2>
+        <div class="case-safe">
+            {% trans "Quadro vertical de um anúncio com duas linhas tracejadas, em 285 e 1248 px. O título e o botão de WhatsApp ficam entre elas; as faixas de cima e de baixo aparecem escurecidas." as alt %}
+            {% trans "Área segura: os textos ficam entre as duas linhas." as caption %}
+            {% include "core/_case_figure.html" with src=img|add:"area-segura.webp" width=720 height=1280 %}
+            <div class="case-body">
+                <dl class="case-facts">
+                    <div><dt>{% trans "Formato" %}</dt><dd>{% trans "Vertical 9:16, em 1080×1920, com corte 4:5 para o Feed." %}</dd></div>
+                    <div><dt>{% trans "Vídeo" %}</dt><dd>H.264, 30 fps, SDR BT.709.</dd></div>
+                    <div><dt>{% trans "Áudio" %}</dt><dd>{% trans "Voz em −14 LUFS." %}</dd></div>
+                    <div><dt>{% trans "Textos" %}</dt><dd>{% trans "Entre 285 e 1248 px, medidos do topo." %}</dd></div>
+                </dl>
+                <p>{% trans "O Apex Studio não se conecta ao Meta Ads. Ele só produz o arquivo no padrão da plataforma." %}</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="eyebrow">{% trans "Decisões técnicas e aprendizados" %}</h2>
+        <dl class="project-highlights">
+            <div><dt>{% trans "A interface web e o Docker saíram" %}</dt><dd>{% trans "O projeto teve painel web, API e Docker. A edição acontecia no agente, e não no navegador, então tudo isso foi removido. Ficou o terminal." %}</dd></div>
+            <div><dt>{% trans "Arquivos no lugar de banco" %}</dt><dd>{% trans "A pasta do cliente é a fonte da verdade. Um cadastro em banco de dados chegou a ser planejado e foi cancelado, por não trazer ganho." %}</dd></div>
+            <div><dt>{% trans "Skills externas avaliadas e recusadas" %}</dt><dd>{% trans "Cinco skills de edição foram avaliadas. As duas testadas não melhoraram os vídeos de referência; as outras três nem foram instaladas, por licença, custo ou por repetir o que já existia." %}</dd></div>
+        </dl>
+    </section>
+</div>
+
+{% include "core/_case_lightbox.html" with src=img|add:"area-segura.webp" width=720 height=1280 %}
+{% endwith %}

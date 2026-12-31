@@ -1,0 +1,19 @@
+{% load static i18n %}
+{# Clipe vertical curto de um estudo de caso, sem som e em laço. Parâmetros: src (em static/, sem extensão: o .mp4 e a capa .webp têm o mesmo nome), title, text e label (o que o clipe mostra, para leitor de tela). Toca só à vista e para quem não pediu menos animação (main.js, data-video); o botão leva o título, para um clipe não se confundir com outro. #}
+<li class="case-clip">
+    <figure class="case-video is-vertical" data-video>
+        <div class="case-video-frame">
+            <video muted loop playsinline controls preload="none" width="540" height="960" poster="{% static src|add:'.webp' %}" aria-label="{{ label }}">
+                <source src="{% static src|add:'.mp4' %}" type="video/mp4">
+                <a href="{% static src|add:'.mp4' %}">{% trans "Abrir o vídeo" %}</a>
+            </video>
+            <button type="button" class="video-toggle" data-video-toggle data-play="{% trans 'Reproduzir clipe' %}: {{ title }}" data-pause="{% trans 'Pausar clipe' %}: {{ title }}" hidden>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.5v13H7zm6.5 0H17v13h-3.5z"/></svg>
+                <span>{% trans "Reproduzir clipe" %}: {{ title }}</span>
+            </button>
+        </div>
+    </figure>
+    <h3>{{ title }}</h3>
+    <p>{{ text }}</p>
+</li>

@@ -547,6 +547,11 @@
         const count = $('[data-lightbox-count]', lightbox);
         if (!links.length || !large) return;
         let current = 0;
+        // Uma figura só: as setas e o contador não têm o que fazer
+        if (links.length < 2) {
+            $$('[data-lightbox-step]', lightbox).forEach((button) => { button.hidden = true; });
+            count.hidden = true;
+        }
 
         function show(index) {
             current = (index + links.length) % links.length;

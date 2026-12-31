@@ -1698,3 +1698,318 @@ msgstr "What isn't in the file stays missing. Nothing gets filled in."
 
 msgid "Situação (EN)"
 msgstr "Status (EN)"
+
+# Estudo de caso do Apex Studio (templates/core/cases/apex-studio.html)
+msgid "Vídeo sem som, com uma cafeteria fictícia: a legenda entra palavra por palavra, a cena troca, as peças entram, as camadas se separam e o anúncio termina com o botão de WhatsApp."
+msgstr "Silent video with a fictional coffee shop: the caption comes in word by word, the scene changes, the pieces come in, the layers separate and the ad ends with the WhatsApp button."
+
+msgid "Vídeo demonstrativo dos recursos, em 21 segundos. A cafeteria é fictícia."
+msgstr "Demo video of the features, in 21 seconds. The coffee shop is fictional."
+
+msgid "Motor de edição, usado pelo terminal, que transforma o vídeo gravado em anúncio pronto para o Meta Ads, a plataforma de anúncios do Facebook e do Instagram."
+msgstr "An editing engine, run from the terminal, that turns recorded footage into an ad ready for Meta Ads, the advertising platform of Facebook and Instagram."
+
+msgid "Feito para gestores de tráfego pago, que administram campanhas de anúncios. Usado na Apex Acelera."
+msgstr "Built for paid traffic managers, who run ad campaigns. Used at Apex Acelera."
+
+msgid "Responsável pelo projeto inteiro, do produto ao código."
+msgstr "Responsible for the whole project, from product to code."
+
+msgid "Novembro a dezembro de 2026."
+msgstr "November to December 2026."
+
+msgid "Concluído."
+msgstr "Completed."
+
+msgid "Finalidade"
+msgstr "Purpose"
+
+msgid "O Apex Studio existe para produzir anúncios em vídeo que levam a pessoa a chamar a loja no WhatsApp. Todo cliente recebe o mesmo padrão de entrega, e o trabalho repetitivo de cada vídeo deixa de ser refeito à mão."
+msgstr "Apex Studio exists to produce video ads that lead people to message the store on WhatsApp. Every client gets the same delivery standard, and the repetitive work of each video no longer has to be redone by hand."
+
+msgid "Cada anúncio era editado à mão. Cortar pausas, legendar, tratar a imagem e conferir o formato se repetia em todo vídeo. As informações de cada cliente ficavam espalhadas."
+msgstr "Each ad was edited by hand. Cutting pauses, adding captions, adjusting the image and checking the format were repeated for every video. Each client's information was scattered."
+
+msgid "Cada cliente tem uma pasta, com cadastro, vídeos brutos e entregas."
+msgstr "Each client has a folder, with its records, raw footage and deliveries."
+
+msgid "Descreve o pedido"
+msgstr "Describe the request"
+
+msgid "O gestor diz o que quer no vídeo."
+msgstr "The manager says what the video needs."
+
+msgid "O agente edita"
+msgstr "The agent edits"
+
+msgid "Corta, legenda e anima a partir do vídeo bruto."
+msgstr "It cuts, captions and animates from the raw footage."
+
+msgid "Confere e entrega"
+msgstr "Check and deliver"
+
+msgid "O arquivo só é entregue depois de passar pela conferência."
+msgstr "The file is only delivered after it passes the checks."
+
+msgid "Uma alteração gera a próxima versão, sem apagar a anterior."
+msgstr "A change produces the next version, without deleting the previous one."
+
+msgid "Base: heditor"
+msgstr "Built on heditor"
+
+msgid "O que eu construí por cima"
+msgstr "What I built on top"
+
+msgid "O comando apex e tudo o que ele faz: cadastro de clientes, montagem do pedido, corte assistido, correção de imagem, legendas e etiquetas, biblioteca de motion, masterização do áudio, conferência automática e os testes."
+msgstr "The apex command and everything it does: client records, request building, assisted cutting, image correction, captions and tags, the motion library, audio mastering, automatic checks and the tests."
+
+msgid "Recursos visuais"
+msgstr "Visual features"
+
+msgid "Legenda por palavra"
+msgstr "Word-by-word captions"
+
+msgid "A legenda acompanha a fala, palavra por palavra, e marca o termo em destaque."
+msgstr "The caption follows the speech word by word and marks the highlighted term."
+
+msgid "Clipe sem som: a frase “A legenda entra palavra por palavra e destaca o que importa” aparece aos poucos, com a última palavra em destaque."
+msgstr "Silent clip: the sentence “A legenda entra palavra por palavra e destaca o que importa” (the caption comes in word by word and highlights what matters) appears little by little, with the last word highlighted."
+
+msgid "Transição de cena"
+msgstr "Scene transition"
+
+msgid "Entra só em cima de um corte de verdade, no máximo em dois ou três por vídeo."
+msgstr "Only goes on top of a real cut, on two or three cuts per video at most."
+
+msgid "Clipe sem som: uma faixa cruza a tela e troca o fundo da cena, com a frase “Troca de cena no ritmo da fala”."
+msgstr "Silent clip: a band crosses the screen and changes the scene background, with the sentence “Troca de cena no ritmo da fala” (scene change in the rhythm of the speech)."
+
+msgid "Entrada e saída"
+msgstr "Entrances and exits"
+
+msgid "Cada peça entra na palavra que a nomeia e sai no tempo marcado, em três intensidades."
+msgstr "Each piece comes in on the word that names it and leaves at its set time, in three intensities."
+
+msgid "Clipe sem som: duas etiquetas e um selo entram em volta de uma xícara de café e depois saem, com a frase “Cada peça entra, cumpre o papel e sai”."
+msgstr "Silent clip: two tags and a badge come in around a cup of coffee and then leave, with the sentence “Cada peça entra, cumpre o papel e sai” (each piece comes in, does its job and leaves)."
+
+msgid "Motion em camadas"
+msgstr "Layered motion"
+
+msgid "A filmagem fica em tela cheia, por baixo de tudo. Legenda, etiqueta e CTA (o botão de chamada) entram como camadas por cima."
+msgstr "The footage stays full screen, underneath everything. Caption, tag and CTA (the call-to-action button) come in as layers on top."
+
+msgid "Clipe sem som: as camadas de vídeo, legenda, etiqueta e CTA aparecem separadas e depois se juntam num anúncio, com a frase “Camada por camada até virar anúncio”."
+msgstr "Silent clip: the video, caption, tag and CTA layers appear apart and then merge into an ad, with the sentence “Camada por camada até virar anúncio” (layer by layer until it becomes an ad)."
+
+msgid "Funcionalidades"
+msgstr "Features"
+
+msgid "Entrada"
+msgstr "Input"
+
+msgid "Lê o vídeo bruto e converte o HDR do iPhone para SDR, para a cor sair como o esperado. Aponta tomadas repetidas, erros e silêncios."
+msgstr "Reads the raw footage and converts iPhone HDR to SDR, so the colours come out as expected. Flags repeated takes, mistakes and silences."
+
+msgid "Transcrição"
+msgstr "Transcription"
+
+msgid "Transcreve a fala com o tempo de cada palavra. O glossário do cliente corrige nomes, produtos e preços."
+msgstr "Transcribes the speech with the timing of each word. The client's glossary corrects names, products and prices."
+
+msgid "Corte"
+msgstr "Cutting"
+
+msgid "Sugere os cortes pelas pausas, sempre entre palavras, e mede se a imagem salta em cada um. Também monta variações de gancho, a abertura do vídeo."
+msgstr "Suggests cuts from the pauses, always between words, and measures whether the image jumps at each one. It also builds hook variations, the opening of the video."
+
+msgid "Imagem"
+msgstr "Image"
+
+msgid "Propõe uma correção leve de brilho, contraste e cor, com limite. Reenquadra o vídeo com o rosto no centro."
+msgstr "Proposes a light correction of brightness, contrast and colour, with a ceiling. Reframes the video with the face in the centre."
+
+msgid "Texto"
+msgstr "Text"
+
+msgid "Legendas por palavra, etiquetas e CTA ficam fora do rosto e dentro da área segura. As etiquetas mostram só o que a pessoa fala."
+msgstr "Word-by-word captions, tags and the CTA stay off the face and inside the safe area. Tags only show what the person says."
+
+msgid "Motion e som"
+msgstr "Motion and sound"
+
+msgid "Sete modelos de animação, com as cores da marca do cliente. Limpeza de ruído, música e efeitos entram só quando o pedido pede."
+msgstr "Seven animation templates, in the client's brand colours. Noise cleaning, music and sound effects only go in when the request asks for them."
+
+msgid "Saídas"
+msgstr "Outputs"
+
+msgid "Versão vertical e versão para o Feed, com até três variações de gancho e nome de arquivo padronizado."
+msgstr "A vertical version and a Feed version, with up to three hook variations and a standard file name."
+
+msgid "Confere o padrão do Meta, quadro preto, silêncio, texto fora da área segura e legenda diferente da fala. Se algo falha, o vídeo não é entregue."
+msgstr "Checks the Meta standard, black frames, silence, text outside the safe area and captions that differ from the speech. If anything fails, the video is not delivered."
+
+msgid "Cadastro de clientes"
+msgstr "Client records"
+
+msgid "Cada cliente tem cores da marca, tom de voz, restrições e glossário. O que cada entrega ensinou fica registrado e é lido antes da edição seguinte."
+msgstr "Each client has brand colours, tone of voice, restrictions and a glossary. What each delivery taught is recorded and read before the next edit."
+
+msgid "Montagem do pedido (apex prompt)"
+msgstr "Request building (apex prompt)"
+
+msgid "Monta o texto do pedido a partir de um catálogo de estilos e recursos. Recusa item que ainda não existe e texto livre para a tela."
+msgstr "Builds the request text from a catalogue of styles and features. It refuses items that do not exist yet and free text for the screen."
+
+msgid "Como funciona e infraestrutura"
+msgstr "How it works and infrastructure"
+
+msgid "Caminho de um vídeo"
+msgstr "Path of a video"
+
+msgid "Bruto"
+msgstr "Raw footage"
+
+msgid "Pedido"
+msgstr "Request"
+
+msgid "Agente"
+msgstr "Agent"
+
+msgid "Claude Code ou Codex"
+msgstr "Claude Code or Codex"
+
+msgid "FFmpeg e HyperFrames"
+msgstr "FFmpeg and HyperFrames"
+
+msgid "Entrega"
+msgstr "Delivery"
+
+msgid "Google Drive, envio manual"
+msgstr "Google Drive, manual upload"
+
+msgid "O caminho de um vídeo, do bruto à entrega."
+msgstr "The path of a video, from raw footage to delivery."
+
+msgid "Onde roda"
+msgstr "Where it runs"
+
+msgid "No computador, em Ubuntu pelo WSL2. Sem servidor e sem banco de dados."
+msgstr "On the computer, on Ubuntu through WSL2. No server and no database."
+
+msgid "Ambientes separados"
+msgstr "Separate environments"
+
+msgid "O projeto e o heditor têm cada um o seu ambiente Python, para um não quebrar o outro. O projeto só lê o heditor, sem instalar nem alterar nada nele."
+msgstr "The project and heditor each have their own Python environment, so one cannot break the other. The project only reads heditor and never installs or changes anything in it."
+
+msgid "Onde fica cada coisa"
+msgstr "Where things live"
+
+msgid "O código fica no Git. Vídeos e dados de clientes ficam fora dele. Os arquivos finais são guardados no Google Drive, com envio manual."
+msgstr "The code lives in Git. Videos and client data stay out of it. Final files are stored on Google Drive, uploaded manually."
+
+msgid "Local e externo"
+msgstr "Local and external"
+
+msgid "A transcrição e o render rodam na máquina. O agente de IA usa o serviço do Claude ou da OpenAI."
+msgstr "Transcription and rendering run on the machine. The AI agent uses the Claude or OpenAI service."
+
+msgid "Núcleo e linha de comando"
+msgstr "Core and command line"
+
+msgid "Python 3.12: o núcleo e o comando apex. Typer: os comandos do terminal. Pydantic: valida o arquivo de dados de cada vídeo."
+msgstr "Python 3.12: the core and the apex command. Typer: the terminal commands. Pydantic: validates each video's data file."
+
+msgid "Agentes"
+msgstr "Agents"
+
+msgid "Claude Code e Codex: editam a partir do pedido, seguindo as mesmas regras."
+msgstr "Claude Code and Codex: they edit from the request, following the same rules."
+
+msgid "Edição e render"
+msgstr "Editing and rendering"
+
+msgid "heditor: a skill de edição que os agentes seguem. HyperFrames: renderiza as animações, escritas em HTML e GSAP. FFmpeg: cortes, conversões, áudio e legendas gravadas no vídeo."
+msgstr "heditor: the editing skill the agents follow. HyperFrames: renders the animations, written in HTML and GSAP. FFmpeg: cuts, conversions, audio and burned-in captions."
+
+msgid "Whisper: fala em texto, com o tempo de cada palavra. RapidFuzz: compara a transcrição com o glossário do cliente."
+msgstr "Whisper: speech to text, with the timing of each word. RapidFuzz: compares the transcript with the client's glossary."
+
+msgid "Detecção"
+msgstr "Detection"
+
+msgid "OpenCV: acha os rostos. MediaPipe: acha as mãos e recorta a pessoa."
+msgstr "OpenCV: finds faces. MediaPipe: finds hands and cuts out the person."
+
+msgid "Qualidade"
+msgstr "Quality"
+
+msgid "pytest: 239 testes, com mídia sintética e nenhum arquivo de cliente. Conferência automática: todo arquivo final passa por ela antes da entrega."
+msgstr "pytest: 239 tests, with synthetic media and no client files. Automatic checks: every final file goes through them before delivery."
+
+msgid "Padrão de entrega"
+msgstr "Delivery standard"
+
+msgid "Quadro vertical de um anúncio com duas linhas tracejadas, em 285 e 1248 px. O título e o botão de WhatsApp ficam entre elas; as faixas de cima e de baixo aparecem escurecidas."
+msgstr "Vertical ad frame with two dashed lines, at 285 and 1248 px. The headline and the WhatsApp button sit between them; the bands above and below are darkened."
+
+msgid "Área segura: os textos ficam entre as duas linhas."
+msgstr "Safe area: text stays between the two lines."
+
+msgid "Formato"
+msgstr "Format"
+
+msgid "Vertical 9:16, em 1080×1920, com corte 4:5 para o Feed."
+msgstr "Vertical 9:16, at 1080×1920, with a 4:5 crop for the Feed."
+
+msgid "Vídeo"
+msgstr "Video"
+
+msgid "Áudio"
+msgstr "Audio"
+
+msgid "Voz em −14 LUFS."
+msgstr "Voice at −14 LUFS."
+
+msgid "Textos"
+msgstr "Text"
+
+msgid "Entre 285 e 1248 px, medidos do topo."
+msgstr "Between 285 and 1248 px, measured from the top."
+
+msgid "O Apex Studio não se conecta ao Meta Ads. Ele só produz o arquivo no padrão da plataforma."
+msgstr "Apex Studio does not connect to Meta Ads. It only produces the file in the platform's standard."
+
+msgid "A interface web e o Docker saíram"
+msgstr "The web interface and Docker were removed"
+
+msgid "O projeto teve painel web, API e Docker. A edição acontecia no agente, e não no navegador, então tudo isso foi removido. Ficou o terminal."
+msgstr "The project once had a web panel, an API and Docker. Editing happened in the agent, not in the browser, so all of it was removed. The terminal stayed."
+
+msgid "Arquivos no lugar de banco"
+msgstr "Files instead of a database"
+
+msgid "A pasta do cliente é a fonte da verdade. Um cadastro em banco de dados chegou a ser planejado e foi cancelado, por não trazer ganho."
+msgstr "The client folder is the source of truth. A database for client records was planned and then cancelled, as it brought no gain."
+
+msgid "Skills externas avaliadas e recusadas"
+msgstr "External skills evaluated and declined"
+
+msgid "Cinco skills de edição foram avaliadas. As duas testadas não melhoraram os vídeos de referência; as outras três nem foram instaladas, por licença, custo ou por repetir o que já existia."
+msgstr "Five editing skills were evaluated. The two that were tested did not improve the reference videos; the other three were never installed, because of licence, cost or overlap with what already existed."
+
+msgid "Reproduzir clipe"
+msgstr "Play clip"
+
+msgid "Pausar clipe"
+msgstr "Pause clip"
+
+#, python-format
+msgid "O Apex Studio foi construído sobre o heditor (%(open)spycodebr/heditor%(close)s), um projeto de código aberto da PycodeBR, com licença MIT. Do heditor vêm a skill de edição que os agentes seguem, o ambiente de transcrição e o render com HyperFrames."
+msgstr "Apex Studio was built on top of heditor (%(open)spycodebr/heditor%(close)s), an open source project by PycodeBR, under the MIT licence. heditor provides the editing skill the agents follow, the transcription environment and rendering with HyperFrames."
+
+msgctxt "bloco do motor"
+msgid "Conferência"
+msgstr "Checks"

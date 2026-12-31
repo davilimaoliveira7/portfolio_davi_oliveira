@@ -116,12 +116,16 @@ Voltar, categoria, título, resumo, tags e botões; depois a galeria (ou a capa)
 
 ### Estudo de caso
 
-Um projeto pode trocar a galeria e a ficha por um corpo escrito à mão: basta existir `templates/core/cases/<slug>.html` (hoje, só o do Apex Reports). O topo continua vindo do admin; o corpo fica no template, com os textos em `{% trans %}` e o inglês em `locale/en/LC_MESSAGES/django.po`. Nesse projeto, os blocos da ficha ficam vazios no admin.
+Um projeto pode trocar a galeria e a ficha por um corpo escrito à mão: basta existir `templates/core/cases/<slug>.html` (hoje, o do Apex Reports e o do Apex Studio). O topo continua vindo do admin; o corpo fica no template, com os textos em `{% trans %}` e o inglês em `locale/en/LC_MESSAGES/django.po`. Nesse projeto, os blocos da ficha ficam vazios no admin.
 
 - As seções usam a mesma `.project-sheet` (rótulo à esquerda, conteúdo à direita), `.project-flow` e `.project-highlights`.
 - Figura: `{% include "core/_case_figure.html" %}` com `src`, `alt`, `caption`, `width` e `height`. A imagem carrega sob demanda e o clique amplia. Todas as figuras da página dividem uma só `<dialog class="lightbox zoom">`, com setas, ← → e Esc; PDFs e telas altas abrem na largura real e rolam.
 - Vídeo (`.case-video`): MP4 e WebM sem som, com capa. O `main.js` toca quando o vídeo aparece e pausa quando sai da tela; o botão Pausar/Reproduzir fica sempre à vista. Com `prefers-reduced-motion`, ele só toca (e só é baixado) quando a pessoa pede. Sem JS, valem os controles do navegador.
 - Diagrama (`.arch`): lista ordenada em HTML e CSS, três por linha no desktop e uma coluna no celular. Não é imagem.
+- Imagem ampliada: `{% include "core/_case_lightbox.html" %}` no fim do template, com `src`, `width` e `height` da primeira figura. Com uma figura só na página, as setas e o contador somem.
+- Vídeo vertical (`.case-video.is-vertical`, dentro de `.case-open`): 9:16, sem corte, com 360×640 no desktop e até 320px de largura no celular. No desktop a coluna `.case-side`, com o Resumo (`.case-summary`) e a Finalidade (`.case-purpose`), fica ao lado; até 980px, abaixo.
+- Clipes (`.case-clips`): `{% include "core/_case_clip.html" %}` com `src` (sem extensão: o `.mp4` e a capa `.webp` têm o mesmo nome), `title`, `text` e `label`. Quatro por linha no desktop e dois no celular. Usam o mesmo `data-video` do vídeo de abertura: só são baixados e tocam à vista, e nada toca sozinho com `prefers-reduced-motion`. O botão de pausa mostra só o ícone e leva o título do clipe no nome.
+- Blocos numerados (`.case-blocks`), par de itens (`.project-highlights.case-two`; com `.case-extras` depois de uma lista de blocos, para ganhar distância e a mesma linha deles) e quadro vertical com dados ao lado (`.case-safe`).
 
 ## Hub link-in-bio
 

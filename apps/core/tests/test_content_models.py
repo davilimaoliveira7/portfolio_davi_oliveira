@@ -19,6 +19,9 @@ github_username = import_module("apps.core.migrations.0051_github_username")
 # A 0053 trocou a página do Apex Reports pelo estudo de caso e esvaziou a ficha:
 # as migrações anteriores do projeto são testadas com ela desfeita
 case_study = import_module("apps.core.migrations.0053_apex_reports_case_study")
+# A 0054 cadastrou o Apex Studio: as migrações anteriores que contam ou
+# percorrem todos os projetos são testadas sem ele
+apex_studio = import_module("apps.core.migrations.0054_apex_studio_project")
 
 
 def _undo_hiper_split(editor):
@@ -35,12 +38,13 @@ class TestSeededContent:
 
     def test_seed_populates_all_models(self):
         assert SkillCategory.objects.count() == 6
-        assert Project.objects.count() == 6
+        assert Project.objects.count() == 7
         assert Experience.objects.count() == 6
         assert Certification.objects.count() == 9
 
     def test_projects_follow_resume_then_portfolio_then_collections(self):
         assert list(Project.objects.values_list("title", flat=True)) == [
+            "Apex Acelera | Studio",
             "Apex Acelera | Reports",
             "Atalho Prancheta",
             "E-commerce iBeize",
@@ -55,6 +59,7 @@ class TestSeededContent:
             by_category.setdefault(category, []).append(title)
         assert by_category == {
             "solucao": [
+                "Apex Acelera | Studio",
                 "Apex Acelera | Reports",
                 "Atalho Prancheta",
                 "E-commerce iBeize",
@@ -148,9 +153,57 @@ class TestProjectHelpers:
             assert getattr(project, field) == "", field
             assert getattr(project, f"{field}_en") == "", field
 
-    def test_only_apex_has_a_case_study(self):
+    def test_only_the_apex_projects_have_a_case_study(self):
         slugs = [p.slug for p in Project.objects.all() if case_template(p)]
-        assert slugs == ["apex-reports"]
+        assert slugs == ["apex-studio", "apex-reports"]
+
+    def test_apex_studio_is_a_case_study_without_links(self):
+        project = Project.objects.get(slug="apex-studio")
+        assert project.title == project.title_en == "Apex Acelera | Studio"
+        assert project.category == Project.Category.SOLUCAO
+        # O mais recente: primeiro da lista, acima do Apex Reports
+        assert Project.objects.first() == project
+        assert project.description == (
+            "Motor de edição de vídeo com IA para anúncios no Meta Ads. Do bruto ao "
+            "arquivo pronto. 239 testes."
+        )
+        assert project.description_en == (
+            "AI video editing engine for Meta Ads. From raw footage to the finished "
+            "file. 239 tests."
+        )
+        assert project.tag_list == [
+            "Python",
+            "Claude Code",
+            "Codex",
+            "FFmpeg",
+            "Whisper",
+        ]
+        assert finders.find(project.image)
+        # Repositório privado e sem demonstração: nenhum link no card nem no topo
+        assert (project.github_url, project.live_url) == ("", "")
+        assert project.code_note == "O código é privado."
+        assert project.code_note_en == "The source code is private."
+        assert (project.status, project.status_en) == (
+            "Projeto concluído",
+            "Completed project",
+        )
+        # O texto da página fica no template do estudo de caso
+        assert case_template(project) == "core/cases/apex-studio.html"
+        for field in ("gallery", "context", "problem", "flow", "solution", "skills"):
+            assert getattr(project, field) == "", field
+
+    def test_apex_studio_project_is_reversible(self):
+        editor = SimpleNamespace(connection=connection)
+        apex_studio.remove_project(apps, editor)
+        assert not Project.objects.filter(slug="apex-studio").exists()
+        assert Project.objects.count() == 6
+
+        apex_studio.add_project(apps, editor)
+        apex_studio.add_project(apps, editor)
+        project = Project.objects.get(slug="apex-studio")
+        for field, value in apex_studio.PROJECT.items():
+            assert getattr(project, field) == value, field
+        assert Project.objects.count() == 7
 
     def test_apex_texts_do_not_point_to_the_closed_system(self):
         project = Project.objects.get(title="Apex Acelera | Reports")
@@ -435,6 +488,7 @@ class TestExperienceHelpers:
     def test_project_curation_is_reversible(self):
         migration = import_module("apps.core.migrations.0030_curate_projects")
         editor = SimpleNamespace(connection=connection)
+        apex_studio.remove_project(apps, editor)
         github_username.restore_old_username(apps, editor)
         removed = [p["github_url"] for p in migration.REMOVED_PROJECTS]
 
@@ -459,6 +513,7 @@ class TestExperienceHelpers:
     def test_ecommerce_control_removal_is_reversible(self):
         migration = import_module("apps.core.migrations.0031_remove_ecommerce_control")
         editor = SimpleNamespace(connection=connection)
+        apex_studio.remove_project(apps, editor)
 
         migration.restore_content(apps, editor)
         project = Project.objects.get(title="Ecommerce Control")
@@ -505,6 +560,7 @@ class TestExperienceHelpers:
     def test_project_readmes_are_reversible(self):
         migration = import_module("apps.core.migrations.0035_seed_project_readmes")
         editor = SimpleNamespace(connection=connection)
+        apex_studio.remove_project(apps, editor)
         github_username.restore_old_username(apps, editor)
 
         migration.clear_readmes(apps, editor)
@@ -516,6 +572,7 @@ class TestExperienceHelpers:
     def test_solutions_and_studies_are_reversible(self):
         migration = import_module("apps.core.migrations.0043_solutions_and_studies")
         editor = SimpleNamespace(connection=connection)
+        apex_studio.remove_project(apps, editor)
         github_username.restore_old_username(apps, editor)
 
         migration.restore_content(apps, editor)

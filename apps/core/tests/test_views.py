@@ -261,7 +261,7 @@ class TestCurriculoPage:
         for project in response.context["projects"]:
             block = solutions if project.category == "solucao" else studies
             assert f'id="projeto-{project.pk}"' in block, project.title
-        assert "4 projetos" in solutions
+        assert "5 projetos" in solutions
         assert '<article class="project"' not in studies
         # Sem filtros nem modal: os blocos já separam e o card abre a página
         assert "data-filter" not in html
@@ -898,6 +898,322 @@ class TestApexCaseStudy:
         html = project_page(client, "atalho-prancheta")
         assert "data-gallery" in html and "project-sheet" in html
         assert "case-video" not in html and "data-zoom-lightbox" not in html
+
+
+@pytest.mark.django_db
+class TestApexStudioCaseStudy:
+    """Apex Studio: estudo de caso com vídeo vertical e clipes dos recursos."""
+
+    IMAGES = "/static/images/projects/apex-studio"
+    SECTIONS = {
+        "pt-br": [
+            "Resumo",
+            "Finalidade",
+            "Problema",
+            "Solução",
+            "Recursos visuais",
+            "Funcionalidades",
+            "Como funciona e infraestrutura",
+            "Tecnologias",
+            "Padrão de entrega",
+            "Decisões técnicas e aprendizados",
+        ],
+        "en": [
+            "Summary",
+            "Purpose",
+            "Problem",
+            "Solution",
+            "Visual features",
+            "Features",
+            "How it works and infrastructure",
+            "Technologies",
+            "Delivery standard",
+            "Technical decisions and lessons",
+        ],
+    }
+    CLIPS = ["legenda", "transicao", "entrada-saida", "motion"]
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_sections_come_in_order(self, client: Client, language):
+        html = article(project_page(client, "apex-studio", language))
+        assert re.findall(r'<h2 class="eyebrow">([^<]+)</h2>', html) == (
+            self.SECTIONS[language]
+        )
+        assert "data-gallery" not in html and "sheet-list" not in html
+
+    def test_hero_has_the_badge_and_no_buttons(self, client: Client):
+        html = project_page(client, "apex-studio")
+        hero = html.split('class="project-hero"', 1)[1].split("</header>", 1)[0]
+        assert "Projeto concluído" in hero and "O código é privado." in hero
+        assert "Do bruto ao arquivo pronto. 239 testes." in hero
+        assert "hero-actions" not in hero and '<a class="button' not in hero
+        english = project_page(client, "apex-studio", "en")
+        assert "Completed project" in english
+        assert "The source code is private." in english
+        assert "From raw footage to the finished file. 239 tests." in english
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_only_github_link_is_the_heditor_credit(self, client: Client, language):
+        html = article(project_page(client, "apex-studio", language))
+        assert re.findall(r'href="(https://github\.com/[^"]*)"', html) == [
+            "https://github.com/pycodebr/heditor"
+        ]
+        assert "Ver demonstração" not in html and "View demo" not in html
+        assert "Ver código no GitHub" not in html and "View code" not in html
+
+    def test_card_has_the_cover_and_no_links(self, client: Client):
+        project = Project.objects.get(slug="apex-studio")
+        with override("pt-br"):
+            html = client.get(reverse("core:curriculo")).content.decode()
+        card = project_card(html, project)
+        assert f"{self.IMAGES}.webp" in card
+        assert '<a class="project-title" href="/projetos/apex-studio/">' in card
+        assert "github.com" not in card and "project-links" not in card
+
+    def test_head_sitemap_and_next_project(self, client: Client, settings):
+        host = settings.SITE_URL
+        path = "projetos/apex-studio/"
+        for language, prefix in (("pt-br", "/"), ("en", "/en/")):
+            html = project_page(client, "apex-studio", language)
+            assert f'<link rel="canonical" href="{host}{prefix}{path}">' in html
+            assert f'hreflang="en" href="{host}/en/{path}"' in html
+            assert (
+                f'<meta property="og:image" content="{host}{self.IMAGES}.webp">' in html
+            )
+        assert '<meta name="description" content="Motor de edição de vídeo' in (
+            project_page(client, "apex-studio")
+        )
+        xml = client.get("/sitemap.xml").content.decode()
+        assert f"<loc>{host}/{path}</loc>" in xml
+        assert f"<loc>{host}/en/{path}</loc>" in xml
+        # O mais recente abre a volta: leva ao Apex Reports, e o último volta a ele
+        html = project_page(client, "apex-studio")
+        assert 'class="project-next" href="/projetos/apex-reports/"' in html
+        last = Project.objects.filter(category="estudo").last()
+        html = project_page(client, last.slug)
+        assert 'class="project-next" href="/projetos/apex-studio/"' in html
+
+    def test_summary_sits_beside_the_video(self, client: Client):
+        html = article(project_page(client, "apex-studio"))
+        opening = html.split('<div class="case-open">', 1)[1]
+        opening = opening.split('<div class="project-sheet">', 1)[0]
+        assert opening.index("<video") < opening.index('<dl class="case-facts">')
+        for fact in (
+            "Motor de edição, usado pelo terminal",
+            "Usado na Apex Acelera.",
+            "Responsável pelo projeto inteiro, do produto ao código.",
+            "Novembro a dezembro de 2026.",
+            "<dd>Concluído.</dd>",
+        ):
+            assert fact in opening, fact
+        english = article(project_page(client, "apex-studio", "en"))
+        assert "Responsible for the whole project, from product to code." in english
+        assert "November to December 2026." in english
+
+    @pytest.mark.parametrize(
+        "language, titles",
+        [("pt-br", ["Resumo", "Finalidade"]), ("en", ["Summary", "Purpose"])],
+    )
+    def test_purpose_fills_the_column_beside_the_video(self, client, language, titles):
+        # Finalidade fica na coluna do Resumo; a ficha abaixo começa em Problema
+        html = article(project_page(client, "apex-studio", language))
+        opening = html.split('<div class="case-open">', 1)[1]
+        opening, sheet = opening.split('<div class="project-sheet">', 1)
+        side = opening.split('<div class="case-side">', 1)[1]
+        assert "<video" not in side
+        assert re.findall(r'<h2 class="eyebrow">([^<]+)</h2>', side) == titles
+        assert side.index('class="case-summary"') < side.index('class="case-purpose"')
+        assert opening.count("</section>") == 2
+        first = re.search(r'<h2 class="eyebrow">([^<]+)</h2>', sheet).group(1)
+        assert first == self.SECTIONS[language][2]
+
+    def test_main_video_is_vertical_silent_and_pausable(self, client: Client):
+        html = article(project_page(client, "apex-studio"))
+        opening = html.split('<div class="case-open">', 1)[1]
+        opening = opening.split("</figure>", 1)[0]
+        assert '<figure class="case-video is-vertical" data-video>' in html
+        video = re.search(r"<video [^>]+>", opening)[0]
+        # Sem autoplay no HTML: quem decide é o main.js, que respeita
+        # prefers-reduced-motion; sem JS ficam os controles do navegador
+        assert "autoplay" not in html
+        for attribute in ("muted", "loop", "playsinline", "controls"):
+            assert f" {attribute}" in video
+        assert 'preload="none"' in video and "aria-label=" in video
+        # Proporção do arquivo (9:16): o quadro não corta nem estica
+        assert 'width="720" height="1280"' in video
+        assert f'poster="{self.IMAGES}-demo-capa.webp"' in video
+        sources = re.findall(r'<source src="/static/([^"]+)" type="([^"]+)">', opening)
+        assert [kind for _, kind in sources] == ["video/webm", "video/mp4"]
+        for src, _ in sources:
+            file = finders.find(src)
+            assert file and 0 < len(open(file, "rb").read()) < 1_500_000, src
+        assert 'data-pause="Pausar vídeo"' in opening
+        assert "em 21 segundos. A cafeteria é fictícia." in opening
+        english = article(project_page(client, "apex-studio", "en"))
+        assert "in 21 seconds. The coffee shop is fictional." in english
+
+    @pytest.mark.parametrize(
+        "language,titles,pause",
+        [
+            (
+                "pt-br",
+                [
+                    "Legenda por palavra",
+                    "Transição de cena",
+                    "Entrada e saída",
+                    "Motion em camadas",
+                ],
+                "Pausar clipe",
+            ),
+            (
+                "en",
+                [
+                    "Word-by-word captions",
+                    "Scene transition",
+                    "Entrances and exits",
+                    "Layered motion",
+                ],
+                "Pause clip",
+            ),
+        ],
+    )
+    def test_each_feature_has_a_lazy_clip(self, client, language, titles, pause):
+        html = article(project_page(client, "apex-studio", language))
+        clips = re.findall(r'<li class="case-clip">(.*?)</li>', html, re.S)
+        assert len(clips) == 4
+        for clip, name, title in zip(clips, self.CLIPS, titles, strict=True):
+            video = re.search(r"<video [^>]+>", clip)[0]
+            for attribute in ("muted", "loop", "playsinline", "controls"):
+                assert f" {attribute}" in video
+            # Só é baixado quando o main.js manda tocar, perto da área visível
+            assert 'preload="none"' in video and "autoplay" not in video
+            assert 'width="540" height="960"' in video
+            assert f'poster="{self.IMAGES}-{name}.webp"' in video
+            assert re.search(r'aria-label="[^"]{30,}"', video)
+            assert f'<source src="{self.IMAGES}-{name}.mp4" type="video/mp4">' in clip
+            for extension in ("mp4", "webp"):
+                file = finders.find(f"images/projects/apex-studio-{name}.{extension}")
+                assert file and 0 < len(open(file, "rb").read()) < 500_000
+            # Cada botão de pausa leva o nome do seu clipe
+            assert f'data-pause="{pause}: {title}"' in clip
+            assert f"<h3>{title}</h3>" in clip
+
+    def test_engine_has_eight_blocks_and_two_extras(self, client: Client):
+        html = article(project_page(client, "apex-studio"))
+        blocks = html.split('<ol class="case-blocks">', 1)[1].split("</ol>", 1)[0]
+        assert re.findall(r"<h3>([^<]+)</h3>", blocks) == [
+            "Entrada",
+            "Transcrição",
+            "Corte",
+            "Imagem",
+            "Texto",
+            "Motion e som",
+            "Saídas",
+            "Conferência",
+        ]
+        # O HDR é convertido pela cor, e a regra da fala vale para as etiquetas
+        assert "para a cor sair como o esperado" in blocks
+        assert "recusa" not in blocks
+        assert "As etiquetas mostram só o que a pessoa fala." in blocks
+        # Os dois itens extras vêm depois da lista, num grupo separado dela
+        extras = html.split('<ol class="case-blocks">', 1)[1].split("</ol>", 1)[1]
+        extras = extras.split("</dl>", 1)[0]
+        assert '<dl class="project-highlights case-two case-extras">' in extras
+        assert re.findall(r"<dt>([^<]+)</dt>", extras) == [
+            "Cadastro de clientes",
+            "Montagem do pedido (apex prompt)",
+        ]
+        english = article(project_page(client, "apex-studio", "en"))
+        blocks = english.split('<ol class="case-blocks">', 1)[1].split("</ol>", 1)[0]
+        assert re.findall(r"<h3>([^<]+)</h3>", blocks)[-1] == "Checks"
+        assert "so the colours come out as expected" in blocks
+        assert "Tags only show what the person says." in blocks
+
+    def test_heditor_gets_the_credit(self, client: Client):
+        html = article(project_page(client, "apex-studio"))
+        credit = html.split("<dt>Base: heditor</dt>", 1)[1].split("</div>", 1)[0]
+        assert "um projeto de código aberto da PycodeBR, com licença MIT" in credit
+        assert (
+            '(<a class="case-link" href="https://github.com/pycodebr/heditor" '
+            'target="_blank" rel="noopener">pycodebr/heditor</a>)' in credit
+        )
+        assert "<dt>O que eu construí por cima</dt>" in html
+        english = article(project_page(client, "apex-studio", "en"))
+        assert "an open source project by PycodeBR, under the MIT licence" in english
+        assert "<dt>What I built on top</dt>" in english
+
+    def test_flow_diagram_is_html_not_an_image(self, client: Client):
+        html = article(project_page(client, "apex-studio"))
+        diagram = html.split('<ol class="arch"', 1)[1].split("</ol>", 1)[0]
+        assert "<img" not in diagram
+        assert re.findall(r'<span class="arch-node">([^<]+)</span>', diagram) == [
+            "Bruto",
+            "Pedido",
+            "Agente",
+            "Render",
+            "Conferência",
+            "Entrega",
+        ]
+        for chip in (
+            "apex prompt",
+            "Claude Code ou Codex",
+            "heditor",
+            "apex verificar",
+        ):
+            assert f'<span class="arch-chip">{chip}</span>' in diagram
+        aside = html.split('class="arch-aside"', 1)[1].split("</p>", 1)[0]
+        assert "Google Drive, envio manual" in aside
+        english = article(project_page(client, "apex-studio", "en"))
+        diagram = english.split('<ol class="arch"', 1)[1].split("</ol>", 1)[0]
+        assert re.findall(r'<span class="arch-node">([^<]+)</span>', diagram) == [
+            "Raw footage",
+            "Request",
+            "Agent",
+            "Render",
+            "Check",
+            "Delivery",
+        ]
+
+    @pytest.mark.parametrize(
+        "language,caption",
+        [
+            ("pt-br", "Área segura: os textos ficam entre as duas linhas."),
+            ("en", "Safe area: text stays between the two lines."),
+        ],
+    )
+    def test_delivery_standard_shows_the_safe_area(self, client, language, caption):
+        html = article(project_page(client, "apex-studio", language))
+        figures = re.findall(r'<figure class="case-shot">(.*?)</figure>', html, re.S)
+        assert len(figures) == 1
+        figure = figures[0]
+        src = f"{self.IMAGES}-area-segura.webp"
+        assert f'<img src="{src}" width="720" height="1280" loading="lazy"' in figure
+        assert re.search(r' alt="[^"]{40,}"', figure)
+        assert f'data-caption="{caption}"' in figure
+        from PIL import Image
+
+        with Image.open(
+            finders.find("images/projects/apex-studio-area-segura.webp")
+        ) as im:
+            assert im.size == (720, 1280)
+        # A imagem amplia na mesma caixa do Apex Reports
+        assert html.count("data-zoom-lightbox") == 1
+        standard = html.split('<div class="case-safe">', 1)[1].split("</section>", 1)[0]
+        for value in ("1080×1920", "4:5", "H.264, 30 fps, SDR BT.709.", "−14 LUFS"):
+            assert value in standard, value
+        assert "285" in standard and "1248" in standard
+
+    @pytest.mark.parametrize("language", ["pt-br", "en"])
+    def test_page_exposes_no_client_path_or_fake_number(self, client, language):
+        text = re.sub(
+            r"<[^>]+>", " ", article(project_page(client, "apex-studio", language))
+        ).lower()
+        # Nada de caminho pessoal, pasta interna ou cliente além da Apex Acelera
+        for private in ("~/", "/home/", ".venv", ".heditor", "clientes/", "c:\\"):
+            assert private not in text, private
+        # O total de testes aparece no topo e em Qualidade, e só ali
+        assert text.count("239") == 2
+        assert "sozinho" not in text and "depoimento" not in text
 
 
 @pytest.mark.django_db
